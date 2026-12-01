@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+(function(){
+const D=n=>new Date(Date.now()+n*864e5).toISOString();
+const MFR='Sample Seeds Pvt. Ltd.',LIC='DEMO-LIC-0001',MFR2='Sample Seeds Co. (B)',LIC2='DEMO-LIC-0002',SHOP='Sample Agro Centre';
+const gen=[{d:'Day 1–5',t:'Keep soil moist but not flooded; do not add fertilizer yet.'},{d:'Day 5–7',t:'Check emergence. Gaps found now can still be re-sown.'},{d:'Day 7–14',t:'Watch for damping-off and pests; ask your local extension officer early.'},{d:'Day 14–30',t:'Start fertilizer only as your local officer advises.'}];
+const crop=(label,season,f,p,r,base,win)=>({label,season,imscsFloor:f,policyFloor:p,recommendedFloor:r,minPurity:98,idealMoisture:[8,12],optimalTempC:[20,30],sowingWindow:win,seedsPerAcreBase:base,oxygen:'Loose, well-drained soil — waterlogged soil starves the seed of oxygen.',light:'Not needed to germinate; seedlings need sun once they emerge.',firstDays:gen});
+const CROPS={version:'demo-1',crops:{cotton:crop('BT Cotton','Kharif',65,75,80,0.9,'June–July'),wheat:crop('Wheat','Rabi',85,90,92,40,'November'),paddy:crop('Paddy (Rice)','Kharif',80,85,90,20,'June–July'),soybean:crop('Soybean','Kharif',70,80,85,30,'June–July')}};
+const GEO=[
+{name:'Ahilyanagar',label:'Ahilyanagar (formerly Ahmednagar)',talukas:['Akole','Jamkhed','Karjat','Kopargaon','Nagar','Nevasa','Parner','Pathardi','Rahata','Rahuri','Sangamner','Shevgaon','Shrigonda','Shrirampur']},
+{name:'Beed',talukas:['Ambajogai','Ashti','Beed','Dharur','Georai','Kaij','Majalgaon','Parli','Patoda','Shirur (Kasar)','Wadwani']},
+{name:'Solapur',talukas:['Akkalkot','Barshi','Karmala','Madha','Malshiras','Mangalvedhe','Mohol','Pandharpur','Sangola','Solapur North','Solapur South']},
+{name:'Latur',talukas:['Ahmadpur','Ausa','Chakur','Deoni','Jalkot','Latur','Nilanga','Renapur','Shirur Anantpal','Udgir']},
+{name:'Yavatmal',talukas:['Arni','Babhulgaon','Darwha','Digras','Ghatanji','Kalamb','Kelapur (Pandharkawada)','Mahagaon','Maregaon','Ner','Pusad','Ralegaon','Umarkhed','Wani','Yavatmal','Zari Jamani']},
+{name:'Jalna',talukas:['Ambad','Badnapur','Bhokardan','Ghansawangi','Jafrabad','Jalna','Mantha','Partur']}];
+const SG='State government & public sector laboratories';
+const LABS=[
+{id:'mahabeej-jalna',group:SG,type:'state',name:'MAHABEEJ Quality Control Laboratory (Jalna Zone)',loc:'Jalna, Maharashtra',acc:'NABL-accredited',role:'Established in 2020. Primary processing centre for Jalna and Beed districts.'},
+{id:'mahabeej-parbhani',group:SG,type:'state',name:'MAHABEEJ Seed Testing Laboratory (Parbhani Hub)',loc:'Masoom Colony, Parbhani, Maharashtra',acc:'—',role:'Zonal coordinator for cross-district validation for Latur and adjacent eastern talukas.'},
+{id:'state-nagpur',group:SG,type:'state',name:'State Seed Testing Laboratory (Nagpur Zone)',loc:'Nagpur, Maharashtra',acc:'NABL-accredited',role:'Operating since 1964. Processes regulatory cotton and soybean samples from Yavatmal district.'},
+{id:'pdkv-akola',group:SG,type:'state',name:'Dr. PDKV State Seed Technology Research & Testing Unit (Akola Hub)',loc:'Akola, Maharashtra',acc:'—',role:'Works with the State Government on agency trials. Seed physiology and genetic purity testing for western Vidarbha, including Yavatmal.'},
+{id:'megha-ahilyanagar',group:'Commercial laboratories — Ahilyanagar district',type:'commercial',name:'Megha Analytical and Research Lab',loc:'Ahilyanagar',acc:'—',role:'Commercial agricultural testing and seed value analysis.'},
+{id:'zeal-ahilyanagar',group:'Commercial laboratories — Ahilyanagar district',type:'commercial',name:'Zeal Biologicals',loc:'L&T Colony, MIDC, Ahilyanagar',acc:'—',role:'Biological and purity analysis of local seed crops.'},
+{id:'hightech-latur',group:'Commercial laboratories — Latur district',type:'commercial',name:'High Tech Lab (Latur Central)',loc:'Latur',acc:'—',role:'Testing for local seed production companies and farmer seed lots.'},
+{id:'phule-latur',group:'Commercial laboratories — Latur district',type:'commercial',name:'Mahatma Phule Seeds Research and Development Hub',loc:'Latur',acc:'—',role:'Public-private research wing assisting local pulse and grain seed analysis.'},
+{id:'shlok-jalna',group:'Commercial laboratories — Jalna district',type:'commercial',name:'Shlok Food & Seed Testing Laboratory',loc:'Chhatrapati Sambhajinagar, Maharashtra',acc:'—',role:'Genetic and physical purity grading for regional distributors.'},
+{id:'ullmann-jalna',group:'Commercial laboratories — Jalna district',type:'commercial',name:'Ullmann Laboratories Pvt. Ltd.',loc:'Gangapur Jahagir, Kubhephal, Maharashtra',acc:'—',role:'—'}];
+const labName=id=>{const l=LABS.find(x=>x.id===id);return l?l.name:'—'};
+const mk=(id,c,v,st,x)=>Object.assign({id,crop:c,variety:v,manufacturer:MFR,mfrLicence:LIC,status:st,qty:2000,vigor:'High',weight:160,lab:'mahabeej-jalna',testDate:D(-30),sampleSize:400,method:'ISTA',mfgDate:D(-45),createdAt:D(-40)},x);
+const SEED={batches:[
+ mk('CTN-0001','cotton','Sample Cotton Hybrid A','certified',{germ:88,purity:98.4,moisture:9,validUntil:D(240)}),
+ mk('CTN-0002','cotton','Sample Cotton Hybrid B','pending',{lab:'mahabeej-parbhani',germ:86,purity:98.2,moisture:9,testDate:D(-3)}),
+ mk('CTN-0003','cotton','Sample Cotton Hybrid C','certified',{manufacturer:MFR2,mfrLicence:LIC2,lab:'megha-ahilyanagar',germ:70,purity:98.1,moisture:10,validUntil:D(200)}),
+ mk('CTN-0004','cotton','Sample Cotton Hybrid D','awaiting_lab',{lab:'state-nagpur',testDate:null}),
+ mk('CTN-0005','wheat','Sample Wheat Variety','certified',{lab:'zeal-ahilyanagar',germ:90,purity:99,moisture:10,validUntil:D(220)}),
+ mk('CTN-0006','cotton','Sample Cotton Hybrid E','certified',{manufacturer:MFR2,mfrLicence:LIC2,lab:'hightech-latur',germ:81,purity:98.3,moisture:9,validUntil:D(-10)}),
+ mk('CTN-0007','soybean','Sample Soybean Variety','awaiting_lab',{testDate:null})],
+ complaints:[{caseNo:'SC-1001',serial:'CTN-0001',shop:SHOP,type:'Checked genuine, but germination failed',district:'Jalna',taluka:'Jalna',status:'Open',at:D(-2)},{caseNo:'SC-1002',serial:'CTN-0099',type:'Batch number not found / tag looks counterfeit',district:'Yavatmal',taluka:'Wani',status:'Open',at:D(-1)},{caseNo:'SC-1003',serial:'CTN-0003',type:'Checked genuine, but germination failed',district:'Solapur',taluka:'Barshi',status:'Open',at:D(-1)}],
+ sales:[{batch:'CTN-0001',qty:2,buyer:'Ramesh Patil',village:'Sample village',mobile:'9876543210',shop:SHOP,district:'Jalna',taluka:'Jalna',at:D(-6)},{batch:'CTN-0001',qty:1,buyer:'Sunita More',village:'Sample village',mobile:'',shop:SHOP,district:'Jalna',taluka:'Jalna',at:D(-4)},{batch:'CTN-0006',qty:3,buyer:'Ganesh Rathod',village:'Sample village',mobile:'9822012345',shop:SHOP,district:'Jalna',taluka:'Jalna',at:D(-20)}],
+ inventory:[{batch:'CTN-0001',variety:'Sample Cotton Hybrid A',bags:50,validUntil:D(240)},{batch:'CTN-0005',variety:'Sample Wheat Variety',bags:30,validUntil:D(220)}],
+ blacklist:[],recalls:[{batch:'CTN-0006',reason:'Failed post-market germination test',at:D(-5)}],
+ checks:[{id:'CTN-0099',found:false,district:'Yavatmal',taluka:'Wani',at:D(-1)},{id:'CTN-0099',found:false,district:'Yavatmal',taluka:'Wani',at:D(-1)},{id:'CTN-0099',found:false,district:'Beed',taluka:'Georai',at:D(-1)},{id:'CTN-0001',found:true,district:'Jalna',taluka:'Bhokardan',at:D(-1)},{id:'CTN-0003',found:true,district:'Latur',taluka:'Udgir',at:D(-1)},{id:'CTN-0005',found:true,district:'Ahilyanagar',taluka:'Sangamner',at:D(-1)}],
+ audit:[],
+ farmers:[{mobile:'9876543210',name:'Ramesh Patil',village:'Sample village',district:'Jalna',taluka:'Bhokardan',landHectares:1.6,category:'Small',pmkisanLinked:true,pmfbyEnrolled:true,kccLinked:false},{mobile:'9822012345',name:'Ganesh Rathod',village:'Sample village',district:'Yavatmal',taluka:'Digras',landHectares:3.2,category:'Medium',pmkisanLinked:true,pmfbyEnrolled:false,kccLinked:true},{mobile:'9890011223',name:'Sunita More',village:'Sample village',district:'Beed',taluka:'Georai',landHectares:0.8,category:'Marginal',pmkisanLinked:false,pmfbyEnrolled:false,kccLinked:false}]};
+const KEY='seedtrust-demo-v2';
+const fresh=()=>{const s=JSON.parse(JSON.stringify(SEED));s.meta={seq:8,cases:1003,prev:'0000'};return s};
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.batches)S=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const SCHEMES=[
+ {name:'PM-KISAN',full:'Pradhan Mantri Kisan Samman Nidhi',criteria:'Landholding farmer family, enrolled and Aadhaar-seeded.',benefit:'₹6,000 a year in three instalments.',check:f=>!!f.pmkisanLinked},
+ {name:'PMFBY',full:'Pradhan Mantri Fasal Bima Yojana',criteria:'Crop insured for the season before the cut-off date.',benefit:'Claim for yield loss, including failed sowing.',check:f=>!!f.pmfbyEnrolled},
+ {name:'KCC',full:'Kisan Credit Card',criteria:'Farmer with a linked Kisan Credit Card account.',benefit:'Short-term crop credit at concessional interest.',check:f=>!!f.kccLinked},
+ {name:'Soil Health Card',full:'Soil Health Card Scheme',criteria:'Open to every farmer.',benefit:'Free soil test and fertilizer advice.',check:f=>true}];
+window.__SCHEMES=SCHEMES;window.__ws=new Set();window.__GEO=GEO;window.__LABS=LABS;window.__labName=labName;
+const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0')};
+function audit(actor,action,detail){const at=new Date().toISOString(),h=hash(S.meta.prev+actor+action+detail+at);S.audit.push({at,actor,action,detail,hash:h,prev:S.meta.prev});S.meta.prev=h}
+if(!S.audit.length){audit('Sample Seeds Pvt. Ltd.','Batch registered','CTN-0001');audit('MAHABEEJ Quality Control Laboratory (Jalna Zone)','Lab result','CTN-0001 germ 88%');audit('Certification Authority','Certified','CTN-0001');save()}
+const snap=()=>{const s=JSON.parse(JSON.stringify(S));s.schemes=SCHEMES;return s};
+const bcast=()=>{const m=JSON.stringify({type:'state',state:snap()});window.__ws.forEach(w=>w.onmessage&&w.onmessage({data:m}))};
+const find=id=>S.batches.find(b=>b.id===id);
+const U={};
+function ussd(b){const s=U[b.sessionId]||(U[b.sessionId]={step:0}),i=(b.input||'').trim();
+ if(s.step===0){s.step=1;return{text:'SeedTrust\n1. Check a batch\n2. Exit',end:false}}
+ if(s.step===1){if(i==='1'){s.step=2;return{text:'Enter batch number (digits only, e.g. 0001), then #',end:false}}return{text:'Thank you.',end:true}}
+ if(s.step===2){const id='CTN-'+i.replace(/\D/g,'').padStart(4,'0'),bt=find(id);
+  S.checks.push({id,found:!!(bt&&bt.status==='certified'),district:'',taluka:'',at:new Date().toISOString()});bcast();
+  if(!bt||bt.status!=='certified')return{text:'Batch '+id+' NOT FOUND. Do not buy this bag. Report it to the district seed officer.',end:true};
+  if(S.recalls.some(r=>r.batch===id)||new Date()>new Date(bt.validUntil))return{text:'Batch '+id+' is RECALLED or EXPIRED. Do not buy or plant it.',end:true};
+  s.b=bt;s.step=3;return{text:'Batch OK. Germ '+bt.germ+'% Purity '+bt.purity+'%. Your land?\n1. 1 acre\n2. 2 acres\n3. 5 acres\n4. 10 acres\n5. 20 acres',end:false}}
+ const ac=[1,2,5,10,20][parseInt(i,10)-1]||1,c=CROPS.crops[s.b.crop],pls=s.b.germ*s.b.purity/100,kg=c.seedsPerAcreBase*100/pls*ac;
+ return{text:'Sow '+kg.toFixed(1)+' kg of seed for '+ac+' acre(s). Valid till '+new Date(s.b.validUntil).toLocaleDateString('en-IN')+'. Check the bag seal.',end:true}}
+function route(p,m,b){
+ let x;
+ if(p==='/state')return{data:snap()};
+ if(p==='/crops')return{data:CROPS};
+ if(p==='/ussd')return{data:ussd(b)};
+ if(p==='/check'){S.checks.push({id:b.id,found:!!(find(b.id)&&find(b.id).status==='certified'),district:b.district,taluka:b.taluka,mobile:b.mobile,at:new Date().toISOString()});return{data:{ok:1}}}
+ if(p==='/complaint'){const c={caseNo:'SC-'+(++S.meta.cases),serial:b.serial,shop:b.shop,type:b.type,notes:b.notes,district:b.district,taluka:b.taluka,status:'Open',at:new Date().toISOString()};S.complaints.push(c);return{data:{caseNo:c.caseNo}}}
+ if(x=p.match(/^\/complaint\/(.+)\/status$/)){const c=S.complaints.find(c=>c.caseNo===x[1]);if(c){c.status=b.status;audit('Certification Authority','Complaint '+b.status,x[1])}return{data:{ok:1}}}
+ if(p==='/batch'){if(!CROPS.crops[b.crop])return{err:'Unknown crop'};if(!LABS.some(l=>l.id===b.lab))return{err:'Choose a testing laboratory'};const id='CTN-'+String(S.meta.seq++).padStart(4,'0');const nb={id,crop:b.crop,variety:b.variety,qty:b.qty,manufacturer:b.manufacturer,mfrLicence:b.mfrLicence,status:'awaiting_lab',lab:b.lab,mfgDate:new Date().toISOString(),createdAt:new Date().toISOString()};S.batches.push(nb);audit(b.manufacturer,'Batch registered',id);return{data:nb}}
+ if(p==='/lab/result'){const t=find(b.id);if(!t||t.status!=='awaiting_lab')return{err:'This batch is not waiting for lab results'};if(b.labId!==t.lab)return{err:'This sample is assigned to a different laboratory'};
+  if(![b.germ,b.purity,b.moisture].every(v=>typeof v==='number'&&v>=0&&v<=100))return{err:'Germination, purity and moisture must be between 0 and 100'};
+  Object.assign(t,{germ:b.germ,purity:b.purity,moisture:b.moisture,vigor:b.vigor,weight:b.weight,testDate:new Date().toISOString(),sampleSize:b.sampleSize,method:b.method,sampleCode:b.sampleCode,status:'pending'});audit(labName(t.lab),'Lab result',b.id+' germ '+b.germ+'% purity '+b.purity+'%');return{data:t}}
+ if(x=p.match(/^\/approve\/(.+)$/)){const t=find(x[1]);if(!t||t.status!=='pending')return{err:'Batch is not waiting for certification'};const c=CROPS.crops[t.crop];
+  if(t.germ<c.imscsFloor)return{err:'Germination '+t.germ+'% is below the '+c.imscsFloor+'% legal floor'};
+  if(t.purity<c.minPurity)return{err:'Purity '+t.purity+'% is below the '+c.minPurity+'% minimum'};
+  t.status='certified';t.validUntil=new Date(+new Date(t.testDate)+270*864e5).toISOString();audit('Certification Authority','Certified',t.id);return{data:t}}
+ if(x=p.match(/^\/reject\/(.+)$/)){const t=find(x[1]);if(t){t.status='rejected';t.rejectReason=b.reason;audit('Certification Authority','Rejected',t.id+' — '+b.reason)}return{data:{ok:1}}}
+ if(p==='/inventory'){S.inventory.push({batch:b.batch,variety:b.variety,bags:b.bags,validUntil:b.validUntil});return{data:{ok:1}}}
+ if(p==='/sale'){S.sales.push(Object.assign({},b,{at:new Date().toISOString()}));return{data:{ok:1}}}
+ if(p==='/blacklist'){S.blacklist.push({type:b.type,id:b.id,reason:b.reason,at:new Date().toISOString()});audit('Certification Authority','Blacklisted',b.type+' '+b.id);return{data:{ok:1}}}
+ if(p==='/recall'){S.recalls.push({batch:b.batch,reason:b.reason,at:new Date().toISOString()});audit('Certification Authority','Recall',b.batch+' — '+b.reason);return{data:{ok:1}}}
+ return{err:'Unknown route '+p}}
+window.__api=async(u,o)=>{o=o||{};const p=String(u).slice(String(u).indexOf('/api')+4).split('?')[0];
+ const r=route(p,o.method||'GET',o.body?JSON.parse(o.body):{});if((o.method||'GET')!=='GET'&&!r.err){save();bcast()}
+ return{ok:!r.err,status:r.err?400:200,json:async()=>r.err?{error:r.err}:r.data}};
+window.addEventListener('storage',e=>{if(e.key!==KEY)return;S=e.newValue?JSON.parse(e.newValue):fresh();bcast()});
+document.addEventListener('DOMContentLoaded',()=>{const b=document.createElement('button');b.textContent='Reset demo data';b.style.cssText='position:fixed;right:10px;bottom:10px;z-index:9;font-size:11px;padding:5px 9px;border-radius:6px;border:1px solid #bbb;background:#fff;color:#333;opacity:.85;cursor:pointer';b.onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()};document.body.appendChild(b)});
+})();
+
+window.fetch=function(u,o){return window.__api(u,o)};
+window.WebSocket=function(){var me=this;me.close=function(){};window.__ws.add(me);setTimeout(function(){me.onopen&&me.onopen()},0)};
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SeedTrust — Government Dashboard</title>
+<style>
+  :root{
+    --bg:#F7F5EF; --ink:#1E1B16; --ink-soft:#5C5445; --paper:#FFF; --line:#E0D9C8;
+    --leaf:#2F6B3D; --leaf-bg:#E6F0E4; --rust:#A83226; --rust-bg:#F8E6E2;
+    --mustard:#A96C15; --mustard-bg:#F7EFDA; --gov:#1F3A5F; --gov-bg:#E5ECF5;
+    --mfr:#2B5C7A; --ret:#7A5B1E;
+    --font-display: Georgia, 'Noto Serif', serif;
+    --font-body: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --font-mono: 'Courier New', ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);-webkit-font-smoothing:antialiased;}
+  .appbar{background:var(--gov);color:#fff;padding:10px 18px;display:flex;align-items:center;gap:14px;font-size:13px;}
+  .appbar .logo{font-family:var(--font-display);font-size:16px;font-weight:600;}
+  .appbar .appname{opacity:.85;}
+  .appbar .spacer{flex:1;}
+  .appbar .sync{font-size:11.5px;display:inline-flex;align-items:center;gap:6px;opacity:.9;}
+  .appbar .sync .dot{width:7px;height:7px;border-radius:50%;background:#8fa3b8;}
+  .appbar .sync.online .dot{background:#7fe089;}
+  .appbar .sync.offline .dot{background:#e07a7a;}
+  .appbar .officer{font-size:11.5px;opacity:.85;}
+  .appbar .role{background:rgba(255,255,255,.15);padding:3px 10px;border-radius:100px;font-size:11px;font-weight:600;}
+  .wrap{max-width:1240px;margin:0 auto;padding:22px 20px 60px;}
+  .layout{display:grid;grid-template-columns:230px 1fr;gap:18px;}
+  @media(max-width:820px){.layout{grid-template-columns:1fr;}}
+  .sidebar{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px;height:fit-content;position:sticky;top:18px;}
+  .sidebar button{display:block;width:100%;text-align:left;background:none;border:none;font-family:var(--font-body);font-size:12.5px;color:var(--ink-soft);padding:9px 12px;border-radius:7px;cursor:pointer;font-weight:600;}
+  .sidebar button:hover{background:var(--gov-bg);color:var(--gov);}
+  .sidebar button.active{background:var(--gov);color:#fff;}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:14px;}
+  .card h2{font-family:var(--font-display);font-weight:600;font-size:17px;margin:0 0 4px;}
+  .card h3{font-family:var(--font-display);font-weight:600;font-size:14.5px;margin:16px 0 8px;}
+  .card .desc{color:var(--ink-soft);font-size:12.5px;line-height:1.5;margin-bottom:14px;}
+  label{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);margin-bottom:4px;margin-top:12px;}
+  label:first-child{margin-top:0;}
+  input,select,textarea{width:100%;padding:8px 11px;border:1px solid var(--line);border-radius:6px;font-family:var(--font-body);font-size:13px;background:#FCFBF7;color:var(--ink);}
+  textarea{resize:vertical;min-height:60px;}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--gov);outline-offset:1px;}
+  .row{display:flex;gap:12px;flex-wrap:wrap;}
+  .row > div{flex:1;min-width:150px;}
+  .btn{font-family:var(--font-body);font-weight:600;font-size:12.5px;padding:8px 15px;border-radius:6px;border:none;cursor:pointer;margin-top:12px;}
+  .btn-gov{background:var(--gov);color:#fff;}
+  .btn-gov:hover{background:#152a45;}
+  .btn-approve{background:var(--leaf);color:#fff;}
+  .btn-reject{background:var(--rust);color:#fff;}
+  .btn-outline{background:none;border:1px solid var(--line);color:var(--ink);}
+  .btn-sm{padding:5px 11px;font-size:11.5px;margin-top:0;}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px;}
+  th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);border-bottom:1px solid var(--line);padding:7px 9px;font-weight:600;}
+  td{padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  .pill{display:inline-block;padding:2px 9px;border-radius:100px;font-size:10.5px;font-weight:600;white-space:nowrap;}
+  .pill-pending{background:var(--mustard-bg);color:var(--mustard);}
+  .pill-certified{background:var(--leaf-bg);color:var(--leaf);}
+  .pill-rejected{background:var(--rust-bg);color:var(--rust);}
+  .pill-open{background:var(--mustard-bg);color:var(--mustard);}
+  .pill-inspection{background:#E3EEF5;color:var(--mfr);}
+  .pill-lab{background:#EEE7F5;color:#5B3F8A;}
+  .pill-resolved{background:var(--leaf-bg);color:var(--leaf);}
+  .pill-black{background:#2A2620;color:#fff;}
+  .mono{font-family:var(--font-mono);font-size:11.5px;}
+  .empty{color:var(--ink-soft);font-size:12.5px;padding:14px 0;text-align:center;}
+  .stat-row{display:flex;gap:12px;flex-wrap:wrap;}
+  .stat{flex:1;min-width:130px;background:#F7FAFD;border:1px solid var(--line);border-radius:8px;padding:12px 14px;}
+  .stat .num{font-family:var(--font-display);font-size:24px;font-weight:600;color:var(--gov);}
+  .stat .lbl{font-size:11.5px;color:var(--ink-soft);margin-top:2px;}
+  .notice{background:var(--gov-bg);border:1px solid #C6D3E5;border-radius:8px;padding:10px 13px;font-size:12px;color:var(--gov);line-height:1.5;margin-bottom:12px;}
+  .notice b{display:block;font-size:11px;text-transform:uppercase;margin-bottom:3px;letter-spacing:.04em;}
+  .audit{font-family:var(--font-mono);font-size:11px;line-height:1.6;background:#FCFBF7;border:1px solid var(--line);border-radius:8px;padding:12px;max-height:420px;overflow:auto;}
+  .audit .row{padding:4px 0;border-bottom:1px dashed var(--line);}
+  .audit .row:last-child{border-bottom:none;}
+  .audit .hash{color:var(--ink-soft);}
+  .audit .ts{color:var(--gov);}
+  .trace-flow{margin:16px 0;}
+  .trace-node{display:flex;gap:14px;align-items:flex-start;padding:10px 0;}
+  .trace-node .dot{width:32px;height:32px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;}
+  .trace-node.mfr .dot{background:var(--mfr);}
+  .trace-node.ret .dot{background:var(--ret);}
+  .trace-node.byr .dot{background:var(--leaf);}
+  .trace-node.gov .dot{background:var(--gov);}
+  .trace-node .body{flex:1;}
+  .trace-node .body b{font-size:13px;}
+  .trace-node .body .meta{font-size:11.5px;color:var(--ink-soft);margin-top:2px;}
+  .trace-connector{width:2px;height:14px;background:var(--line);margin-left:15px;}
+  .bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:12px;}
+  .bar-row .lbl{width:180px;flex:none;color:var(--ink-soft);}
+  .bar-row .bar{flex:1;height:14px;background:#F0EBDC;border-radius:7px;overflow:hidden;}
+  .bar-row .bar > div{height:100%;background:var(--leaf);}
+  .bar-row .val{width:60px;text-align:right;font-family:var(--font-mono);font-size:11px;}
+  .scheme{border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:10px;background:var(--paper);}
+  .scheme.eligible{border-left:4px solid var(--leaf);}
+  .scheme.not-eligible{border-left:4px solid var(--line);opacity:.72;}
+  .scheme h4{font-family:var(--font-display);font-size:14px;margin:0 0 4px;}
+  .scheme .why{font-size:12px;color:var(--ink-soft);line-height:1.45;margin:4px 0;}
+  .scheme .benefit{font-size:12px;color:var(--ink);margin-top:5px;}
+  .scheme .tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:100px;margin-left:6px;text-transform:uppercase;letter-spacing:.04em;}
+  .scheme.eligible .tag{background:var(--leaf-bg);color:var(--leaf);}
+  .scheme.not-eligible .tag{background:#EEE;color:#888;}
+  footer{margin-top:30px;font-size:11px;color:var(--ink-soft);text-align:center;line-height:1.6;}
+.scope{font-size:11.5px;display:flex;gap:6px;align-items:center;color:#fff}.scope select{font-size:11.5px;padding:3px 6px;border-radius:6px;border:0;max-width:170px}
+</style>
+</head>
+<body>
+
+<div class="appbar">
+  <div class="logo">SeedTrust</div>
+  <div class="appname">Government Dashboard</div>
+  <div class="spacer"></div>
+  <span class="scope">District <select id="g-district"><option value="">All districts</option></select> Taluka <select id="g-taluka"><option value="">All talukas</option></select></span>
+  
+  <span class="role">🏛️ GOVERNMENT</span>
+</div>
+
+<div class="wrap">
+  <div class="layout">
+    <aside class="sidebar">
+      <button class="active" data-view="approvals">✅ Approvals</button>
+      <button data-view="trace">🔎 Traceability</button>
+      <button data-view="schemes">🏦 Schemes</button>
+      <button data-view="complaints">⚠️ Complaints</button>
+      <button data-view="blacklist">🚫 Blacklist</button>
+      <button data-view="recalls">🔔 Recalls</button>
+      <button data-view="analytics">📊 Analytics</button>
+      <button data-view="labs">🧪 Labs</button>
+      <button data-view="audit">📜 Audit log</button>
+    </aside>
+
+    <main>
+      <section class="view" data-view="approvals">
+        <div class="notice"><b>Government scope</b>You are the only role with authority to certify, blacklist, recall and investigate. Every action is written to the audit log.</div>
+        <div class="card">
+          <h2>Certification approval queue</h2>
+          <p class="desc">Results below were entered by the registered testing lab, not the manufacturer. A batch below its crop's IMSCS legal floor cannot be approved.</p>
+          <table id="g-approvals"><thead><tr><th>Batch</th><th>Crop</th><th>Manufacturer</th><th>Lab</th><th>Germ/Pur/Moist</th><th>Action</th></tr></thead><tbody></tbody></table>
+          <div class="empty" id="g-approvals-empty">Queue is empty.</div>
+        </div>
+      </section>
+
+      <section class="view" data-view="trace" style="display:none">
+        <div class="card">
+          <h2>Batch traceability</h2>
+          <p class="desc">Type a batch number. See the full chain: manufacturer → lab → retailers → buyers, plus scheme eligibility for affected farmers.</p>
+          <label for="g-trace-input">Batch number</label>
+          <input type="text" id="g-trace-input" placeholder="e.g. CTN-0001" autocomplete="off">
+          <button class="btn btn-gov" id="g-trace-btn">Trace batch</button>
+          <div id="g-trace-result"></div>
+        </div>
+      </section>
+
+      <section class="view" data-view="schemes" style="display:none">
+        <div class="card">
+          <h2>Scheme &amp; subsidy eligibility</h2>
+          <p class="desc">Look up a farmer by mobile or name. See which schemes they are eligible for — especially if a batch failed and they need compensation.</p>
+          <div class="row">
+            <div><label for="g-sc-query">Farmer mobile or name</label><input type="text" id="g-sc-query" placeholder="e.g. 9876543210 or Ramesh Patil"></div>
+            <div><label for="g-sc-batch">Related batch (optional)</label><input type="text" id="g-sc-batch" placeholder="e.g. CTN-0003"></div>
+          </div>
+          <button class="btn btn-gov" id="g-sc-btn">Check eligibility</button>
+          <div id="g-sc-result"></div>
+        </div>
+      </section>
+
+      <section class="view" data-view="complaints" style="display:none">
+        <div class="card">
+          <h2>Complaint investigation queue</h2>
+          <p class="desc">Move through Open → Inspection → Lab → Resolved.</p>
+          <table id="g-complaints"><thead><tr><th>Case</th><th>Batch</th><th>Issue</th><th>District / Taluka</th><th>Status</th><th>Action</th></tr></thead><tbody></tbody></table>
+          <div class="empty" id="g-complaints-empty">No complaints.</div>
+        </div>
+      </section>
+
+      <section class="view" data-view="blacklist" style="display:none">
+        <div class="card">
+          <h2>Blacklist engine</h2>
+          <p class="desc">Reason is mandatory and permanently recorded.</p>
+          <div class="row">
+            <div><label for="g-bl-type">Type</label><select id="g-bl-type"><option value="batch">Batch</option><option value="retailer">Retailer</option><option value="manufacturer">Manufacturer</option></select></div>
+            <div><label for="g-bl-id">Identifier</label><input type="text" id="g-bl-id" placeholder="e.g. CTN-0003"></div>
+          </div>
+          <label for="g-bl-reason">Reason (mandatory)</label>
+          <textarea id="g-bl-reason" placeholder="Evidence, lab result, complaint case number…"></textarea>
+          <button class="btn btn-reject" id="g-bl-submit">Blacklist</button>
+          <div id="g-bl-result"></div>
+        </div>
+        <div class="card">
+          <h2>Active blacklist</h2>
+          <table id="g-bl-table"><thead><tr><th>Type</th><th>Identifier</th><th>Reason</th><th>Date</th></tr></thead><tbody></tbody></table>
+          <div class="empty" id="g-bl-empty">Nothing blacklisted.</div>
+        </div>
+      </section>
+
+      <section class="view" data-view="recalls" style="display:none">
+        <div class="card">
+          <h2>Recall engine</h2>
+          <p class="desc">Recalling a batch marks it RECALLED for every retailer and farmer who checks it, from that moment.</p>
+          <div class="row">
+            <div><label for="g-rc-batch">Batch number</label><input type="text" id="g-rc-batch" placeholder="e.g. CTN-0002"></div>
+            <div><label for="g-rc-reason">Reason</label><input type="text" id="g-rc-reason" placeholder="e.g. Failed post-market germination test"></div>
+          </div>
+          <button class="btn btn-reject" id="g-rc-submit">Issue recall</button>
+          <div id="g-rc-result"></div>
+        </div>
+        <div class="card">
+          <h2>Active recalls</h2>
+          <table id="g-rc-table"><thead><tr><th>Batch</th><th>Reason</th><th>Date</th><th>Known buyers</th></tr></thead><tbody></tbody></table>
+          <div class="empty" id="g-rc-empty">No active recalls.</div>
+        </div>
+      </section>
+
+      <section class="view" data-view="analytics" style="display:none">
+        <div class="card">
+          <h2>District analytics</h2>
+          <p class="desc">Live view of counterfeit hotspots, complaint density, germination averages and manufacturer distribution.</p>
+          <div class="stat-row">
+            <div class="stat"><div class="num" id="g-stat-batches">0</div><div class="lbl">Batches on file</div></div>
+            <div class="stat"><div class="num" id="g-stat-checks">0</div><div class="lbl">Farmer checks</div></div>
+            <div class="stat"><div class="num" id="g-stat-complaints">0</div><div class="lbl">Open complaints</div></div>
+            <div class="stat"><div class="num" id="g-stat-recalls">0</div><div class="lbl">Active recalls</div></div>
+          </div>
+          <h3>Complaint density by taluka</h3>
+          <div id="g-chart-taluka"></div>
+          <h3>Germination average by manufacturer</h3>
+          <div id="g-chart-mfr"></div>
+          <h3>Not-found / counterfeit checks by batch</h3>
+          <div id="g-chart-fraud"></div>
+        </div>
+      </section>
+
+      <section class="view" data-view="labs" style="display:none">
+        <div class="card">
+          <h2>Laboratory registry</h2>
+          <p class="desc">Every lab that can submit test results. Manufacturers can send batches only to the laboratories listed here.</p>
+          <table id="g-labs"><thead><tr><th>Laboratory</th><th>Type</th><th>Location</th><th>Accreditation</th><th>Coverage / role</th></tr></thead><tbody></tbody></table>
+        </div>
+      </section>
+
+      <section class="view" data-view="audit" style="display:none">
+        <div class="card">
+          <h2>Immutable audit log</h2>
+          <p class="desc">Every state-changing action. Hash-chained — each entry includes a hash of the previous entry. Tamper-evident, not tamper-proof.</p>
+          <div class="audit" id="g-audit"></div>
+        </div>
+      </section>
+
+      <footer>SeedTrust Government Dashboard · demo with sample data</footer>
+    </main>
+  </div>
+</div>
+
+<script>
+(function(){
+  const API = location.origin + '/api';
+  let state = { batches:[], complaints:[], sales:[], blacklist:[], recalls:[], checks:[], inventory:[], audit:[], farmers:[], schemes:[] };
+  let CROPS = {};
+  let fDist = '', fTal = '';
+  const inScope = x => (!fDist || x.district === fDist) && (!fTal || x.taluka === fTal);
+  const FC = () => state.complaints.filter(inScope), FK = () => state.checks.filter(inScope);
+  const $ = id => document.getElementById(id);
+
+  const LABS = window.__LABS;
+
+  document.querySelectorAll('.sidebar button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.view').forEach(v=>v.style.display = v.dataset.view === btn.dataset.view ? '' : 'none');
+    });
+  });
+
+  function fmt(d){ return new Date(d).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}); }
+  function fmtTime(d){ const x = new Date(d); return x.toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}); }
+  function setSync(ok){}
+
+  async function loadCrops(){
+    try{
+      const r = await fetch(API + '/crops');
+      const data = await r.json();
+      CROPS = data.crops || {};
+    }catch(e){ /* keep empty; approvals still work with fallback floor */ }
+  }
+
+  function cropLabel(key){ return (CROPS[key]||{}).label || key || 'cotton'; }
+  function legalFloor(b){ const c = CROPS[b.crop||'cotton']; return c ? c.imscsFloor : 65; }
+  function policyFloor(b){ const c = CROPS[b.crop||'cotton']; return c ? (c.policyFloor||c.recommendedFloor||c.imscsFloor) : 80; }
+
+  async function refresh(){
+    try{ const r = await fetch(API + '/state'); state = await r.json(); state.schemes = window.__SCHEMES; setSync(true); renderAll(); }
+    catch(e){ setSync(false); }
+  }
+  try{
+    const ws = new WebSocket((location.protocol==='https:'?'wss://':'ws://') + location.host + '/ws');
+    ws.onmessage = (e)=>{ const m = JSON.parse(e.data); if(m.type==='state'){ state = m.state; state.schemes = window.__SCHEMES; renderAll(); } };
+    ws.onopen = ()=>setSync(true); ws.onclose = ()=>setSync(false);
+  }catch(e){}
+  setInterval(refresh, 5000);
+  loadCrops().then(refresh);
+
+  async function approveBatch(id){
+    try{
+      const r = await fetch(API+'/approve/'+id, { method:'POST' });
+      if(!r.ok){ const e = await r.json(); alert('Cannot approve: ' + (e.error||'error')); }
+    }catch(e){ alert('Offline'); }
+  }
+  async function rejectBatch(id){
+    const reason = prompt('Reason for rejection (mandatory, will be recorded in the audit log):');
+    if(!reason || !reason.trim()){ alert('Rejection needs a reason. Nothing was rejected.'); return; }
+    try{ await fetch(API+'/reject/'+id, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ reason }) }); }catch(e){ alert('Offline'); }
+  }
+
+  function renderApprovals(){
+    const tb = document.querySelector('#g-approvals tbody'); tb.innerHTML = '';
+    const pending = state.batches.filter(b=>b.status==='pending');
+    $('g-approvals-empty').style.display = pending.length ? 'none' : '';
+    pending.forEach(b=>{
+      const legal = legalFloor(b);
+      const below = b.germ < legal;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td class="mono">${b.id}<br><span style="color:var(--ink-soft);font-size:11px">${b.variety}</span></td>
+        <td>${cropLabel(b.crop)}</td>
+        <td>${b.manufacturer}<br><span style="color:var(--ink-soft);font-size:11px">${b.mfrLicence||''}</span></td>
+        <td class="mono">${window.__labName(b.lab)}<br><span style="color:var(--ink-soft);font-size:11px">${b.testDate?fmt(b.testDate):''}</span></td>
+        <td>${b.germ}% / ${b.purity}% / ${b.moisture}%${below?`<br><span style="color:var(--rust);font-size:10.5px;font-weight:600">Below ${legal}% IMSCS floor</span>`:''}</td>
+        <td>${below
+          ? `<button class="btn btn-sm" disabled>Cannot certify</button>`
+          : `<button class="btn btn-approve btn-sm" data-approve="${b.id}">Certify</button>`}
+          <button class="btn btn-reject btn-sm" data-reject="${b.id}" style="margin-left:5px">Reject</button></td>`;
+      tb.appendChild(tr);
+    });
+    tb.querySelectorAll('[data-approve]').forEach(b=>b.addEventListener('click', ()=>approveBatch(b.dataset.approve)));
+    tb.querySelectorAll('[data-reject]').forEach(b=>b.addEventListener('click', ()=>rejectBatch(b.dataset.reject)));
+  }
+
+  $('g-trace-btn').addEventListener('click', ()=>{
+    const id = $('g-trace-input').value.trim().toUpperCase();
+    const out = $('g-trace-result');
+    if(!id){ out.innerHTML=''; return; }
+    const b = state.batches.find(x=>x.id===id);
+    if(!b){ out.innerHTML = `<div class="notice" style="background:var(--rust-bg);border-color:#edc9c3;color:var(--rust);"><b>Not found</b>No certification record for ${id}.</div>`; return; }
+
+    const sales = state.sales.filter(s=>s.batch===id);
+    const checks = FK().filter(c=>c.id===id);
+    const complaints = FC().filter(c=>c.serial===id);
+    const recalled = state.recalls.find(r=>r.batch===id);
+
+    out.innerHTML = `
+      <div class="notice"><b>Batch ${b.id}</b>${b.variety} · ${cropLabel(b.crop)} · ${b.manufacturer} · Status: ${b.status}${recalled?' · RECALLED':''}</div>
+      <div class="trace-flow">
+        <div class="trace-node mfr"><div class="dot">🏭</div><div class="body">
+          <b>${b.manufacturer}</b>
+          <div class="meta">Licence ${b.mfrLicence||'—'} · Registered ${b.createdAt?fmt(b.createdAt):'—'}</div>
+        </div></div>
+        <div class="trace-connector"></div>
+        <div class="trace-node gov"><div class="dot">🧪</div><div class="body">
+          <b>Tested by ${window.__labName(b.lab)}</b>
+          <div class="meta">Test ${b.testDate?fmt(b.testDate):'—'} · Sample ${b.sampleSize||'—'} seeds · Method ${b.method||'ISTA'} · Germ ${b.germ}% / Pur ${b.purity}% / Moist ${b.moisture}%</div>
+        </div></div>
+        <div class="trace-connector"></div>
+        <div class="trace-node ret"><div class="dot">🏪</div><div class="body">
+          <b>Retailers stocking this batch</b>
+          <div class="meta">${sales.length
+            ? [...new Set(sales.map(s=>s.shop))].map(s=>s).join(' · ')
+            : 'No sales logged yet'}</div>
+        </div></div>
+        <div class="trace-connector"></div>
+        <div class="trace-node byr"><div class="dot">🌾</div><div class="body">
+          <b>Buyers (${sales.length})</b>
+          <div class="meta">${sales.length
+            ? sales.map(s=>`${s.buyer}${s.village?' ('+s.village+')':''}${s.mobile?' · '+s.mobile:''} × ${s.qty} bags`).join('<br>')
+            : 'No buyers recorded'}</div>
+        </div></div>
+      </div>
+      <div class="notice" style="background:var(--gov-bg);border-color:#C6D3E5;color:var(--gov);margin-top:14px;">
+        <b>Activity</b>
+        Farmer checks: ${checks.length} · Complaints: ${complaints.length}
+        ${complaints.length? '<br>'+complaints.map(c=>`${c.caseNo} — ${c.type} (${c.status})`).join('<br>') : ''}
+      </div>
+      ${sales.length ? `<h3>Scheme eligibility for affected buyers</h3>${sales.map(s=>{
+        const f = state.farmers.find(x=>x.mobile===s.mobile) || { name:s.buyer, village:s.village, category:'Unknown', pmkisanLinked:false, pmfbyEnrolled:false, kccLinked:false };
+        return `<div class="scheme eligible"><h4>${f.name||s.buyer}${f.village?' — '+f.village:''}</h4>
+          <div class="why">Eligible schemes: ${state.schemes.filter(sc=>sc.check&&sc.check(f)).map(sc=>sc.name).join(', ') || '—'}</div>
+        </div>`;
+      }).join('')}` : ''}
+    `;
+  });
+
+  $('g-sc-btn').addEventListener('click', ()=>{
+    const q = $('g-sc-query').value.trim().toLowerCase();
+    const batch = $('g-sc-batch').value.trim().toUpperCase();
+    const out = $('g-sc-result');
+    if(!q){ out.innerHTML=''; return; }
+    const f = state.farmers.find(x=> (x.mobile||'').toLowerCase()===q || (x.name||'').toLowerCase().includes(q));
+    if(!f){
+      out.innerHTML = `<div class="notice" style="background:var(--rust-bg);border-color:#edc9c3;color:var(--rust);"><b>Not found</b>No farmer profile matches "${q}". Try 9876543210.</div>`;
+      return;
+    }
+    const eligible = state.schemes.filter(s=>s.check && s.check(f));
+    const not = state.schemes.filter(s=>s.check && !s.check(f));
+    const failedBatch = batch ? state.batches.find(b=>b.id===batch) : null;
+    out.innerHTML = `
+      <div class="notice"><b>Farmer profile</b>${f.name} · ${f.mobile} · ${f.village||''} ${f.taluka?'('+f.taluka+')':''} · ${f.landHectares||'—'} ha · ${f.category||'—'}</div>
+      ${failedBatch? `<div class="notice" style="background:var(--rust-bg);border-color:#edc9c3;color:var(--rust);"><b>Compensation context</b>Related batch ${failedBatch.id} — germ ${failedBatch.germ}%. If crop failed after a certified batch, PMFBY is the primary compensation route, plus PM-KISAN (if enrolled) and district-level relief.</div>`:''}
+      <h3>Eligible schemes (${eligible.length})</h3>
+      ${eligible.map(s=>`
+        <div class="scheme eligible">
+          <h4>${s.name}<span class="tag">Eligible</span></h4>
+          <div class="why"><b>${s.full}.</b> ${s.criteria}</div>
+          <div class="benefit">${s.benefit}</div>
+        </div>`).join('') || '<div class="empty">No schemes matched.</div>'}
+      <h3>Not currently eligible (${not.length})</h3>
+      ${not.map(s=>`
+        <div class="scheme not-eligible">
+          <h4>${s.name}<span class="tag">Not now</span></h4>
+          <div class="why">${s.criteria}</div>
+        </div>`).join('')}
+      <p style="font-size:11px;color:var(--ink-soft);font-style:italic;margin-top:14px;">Scheme names are real (PM-KISAN, PMFBY, KCC, AIF, e-NAM, SHC, RKVY, NFSM, SMAM, PKVY). Eligibility criteria shown are simplified — must be reviewed by a Maharashtra agriculture officer before live use.</p>
+    `;
+  });
+
+  function renderComplaints(){
+    const tb = document.querySelector('#g-complaints tbody'); tb.innerHTML = '';
+    $('g-complaints-empty').style.display = FC().length ? 'none' : '';
+    const STATUSES = ['Open','Inspection Scheduled','Lab Verification','Resolved'];
+    FC().forEach(c=>{
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td class="mono">${c.caseNo||'—'}</td>
+        <td class="mono">${c.serial}</td>
+        <td>${c.type}</td>
+        <td>${c.district?c.district+' / ':''}${c.taluka||'—'}</td>
+        <td><span class="pill pill-${(c.status||'Open').toLowerCase().split(' ')[0]}">${c.status||'Open'}</span></td>
+        <td><select data-case="${c.caseNo}" class="status-sel" style="font-size:11.5px;padding:4px 6px;">
+          ${STATUSES.map(s=>`<option ${s===(c.status||'Open')?'selected':''}>${s}</option>`).join('')}
+        </select></td>`;
+      tb.appendChild(tr);
+    });
+    tb.querySelectorAll('.status-sel').forEach(sel=>{
+      sel.addEventListener('change', async (e)=>{
+        try{ await fetch(API+'/complaint/'+e.target.dataset.case+'/status', { method:'POST',
+          headers:{'Content-Type':'application/json'}, body: JSON.stringify({ status: e.target.value }) }); }
+        catch(err){ alert('Offline'); }
+      });
+    });
+  }
+
+  $('g-bl-submit').addEventListener('click', async ()=>{
+    const type = $('g-bl-type').value;
+    const id = $('g-bl-id').value.trim().toUpperCase();
+    const reason = $('g-bl-reason').value.trim();
+    if(!id){ alert('Enter an identifier'); return; }
+    if(!reason){ alert('Reason is mandatory'); return; }
+    try{
+      await fetch(API+'/blacklist', { method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ type, id, reason }) });
+      $('g-bl-result').innerHTML = `<div class="notice" style="background:var(--rust-bg);border-color:#edc9c3;color:var(--rust);margin-top:12px;"><b>Blacklisted</b>${type} ${id}</div>`;
+      $('g-bl-id').value=''; $('g-bl-reason').value='';
+    }catch(e){ alert('Offline'); }
+  });
+
+  function renderBlacklist(){
+    const tb = document.querySelector('#g-bl-table tbody'); tb.innerHTML = '';
+    $('g-bl-empty').style.display = state.blacklist.length ? 'none' : '';
+    state.blacklist.forEach(b=>{
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td><span class="pill pill-black">${b.type}</span></td><td class="mono">${b.id}</td><td>${b.reason}</td><td>${fmt(b.at)}</td>`;
+      tb.appendChild(tr);
+    });
+  }
+
+  $('g-rc-submit').addEventListener('click', async ()=>{
+    const batch = $('g-rc-batch').value.trim().toUpperCase();
+    const reason = $('g-rc-reason').value.trim();
+    if(!batch){ alert('Enter batch'); return; }
+    if(!reason){ alert('Reason is mandatory'); return; }
+    try{
+      await fetch(API+'/recall', { method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ batch, reason }) });
+      $('g-rc-result').innerHTML = `<div class="notice" style="background:var(--rust-bg);border-color:#edc9c3;color:var(--rust);margin-top:12px;"><b>Recall issued</b>${batch}</div>`;
+      $('g-rc-batch').value=''; $('g-rc-reason').value='';
+    }catch(e){ alert('Offline'); }
+  });
+
+  function renderRecalls(){
+    const tb = document.querySelector('#g-rc-table tbody'); tb.innerHTML = '';
+    $('g-rc-empty').style.display = state.recalls.length ? 'none' : '';
+    state.recalls.forEach(r=>{
+      const buyers = state.sales.filter(s=>s.batch===r.batch);
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td class="mono">${r.batch}</td><td>${r.reason}</td><td>${fmt(r.at)}</td>
+        <td>${buyers.length? buyers.map(b=>b.buyer+(b.mobile?' · '+b.mobile:'')).join('<br>') : '—'}</td>`;
+      tb.appendChild(tr);
+    });
+  }
+
+  function renderAnalytics(){
+    $('g-stat-batches').textContent = state.batches.length;
+    $('g-stat-checks').textContent = FK().length;
+    $('g-stat-complaints').textContent = FC().filter(c=>(c.status||'Open')!=='Resolved').length;
+    $('g-stat-recalls').textContent = state.recalls.length;
+
+    const tMap = {};
+    FC().forEach(c=>{ const k = c.taluka||'—'; tMap[k] = (tMap[k]||0)+1; });
+    const tMax = Math.max(1, ...Object.values(tMap));
+    $('g-chart-taluka').innerHTML = Object.entries(tMap).map(([k,v])=>`
+      <div class="bar-row"><div class="lbl">${k}</div><div class="bar"><div style="width:${(v/tMax)*100}%"></div></div><div class="val">${v}</div></div>`).join('') || '<div class="empty">No complaints yet.</div>';
+
+    const mMap = {};
+    state.batches.filter(b=>b.germ!=null).forEach(b=>{
+      if(!mMap[b.manufacturer]) mMap[b.manufacturer] = {sum:0,n:0};
+      mMap[b.manufacturer].sum += b.germ; mMap[b.manufacturer].n++;
+    });
+    $('g-chart-mfr').innerHTML = Object.entries(mMap).map(([k,v])=>{
+      const avg = (v.sum/v.n).toFixed(1);
+      return `<div class="bar-row"><div class="lbl">${k}</div><div class="bar"><div style="width:${avg}%;background:${avg<85?'var(--mustard)':'var(--leaf)'}"></div></div><div class="val">${avg}%</div></div>`;
+    }).join('') || '<div class="empty">No batches.</div>';
+
+    const fMap = {};
+    FK().filter(c=>!c.found).forEach(c=>{ fMap[c.id] = (fMap[c.id]||0)+1; });
+    const fMax = Math.max(1, ...Object.values(fMap));
+    $('g-chart-fraud').innerHTML = Object.entries(fMap).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([k,v])=>`
+      <div class="bar-row"><div class="lbl mono">${k}</div><div class="bar"><div style="width:${(v/fMax)*100}%;background:var(--rust)"></div></div><div class="val">${v}</div></div>`).join('') || '<div class="empty">No not-found checks yet.</div>';
+  }
+
+  function renderLabs(){
+    const tb = document.querySelector('#g-labs tbody');
+    tb.innerHTML = LABS.map(l=>`<tr><td>${l.name}</td><td>${l.type==='state'?'State / public sector':'Commercial'}</td><td>${l.loc}</td><td>${l.acc}</td><td>${l.role}</td></tr>`).join('');
+  }
+
+  function renderAudit(){
+    const el = $('g-audit');
+    const logs = state.audit.slice().reverse();
+    el.innerHTML = logs.length ? logs.map(e=>`
+      <div class="row">
+        <span class="ts">${fmtTime(e.at)}</span>
+        <b>${e.actor}</b> · ${e.action} · ${e.detail}
+        <div class="hash">hash ${e.hash} ← ${e.prev}</div>
+      </div>`).join('') : '<div class="empty">No audit entries yet.</div>';
+  }
+
+  function renderAll(){
+    renderApprovals();
+    renderComplaints();
+    renderBlacklist();
+    renderRecalls();
+    renderAnalytics();
+    renderLabs();
+    renderAudit();
+  }
+
+  const GD = $('g-district'), GT = $('g-taluka');
+  GD.innerHTML = '<option value="">All districts</option>' + window.__GEO.map(x => `<option value="${x.name}">${x.label||x.name}</option>`).join('');
+  function fillT(){ const g = window.__GEO.find(x => x.name === GD.value); GT.innerHTML = '<option value="">All talukas</option>' + (g ? g.talukas.map(x => `<option>${x}</option>`).join('') : ''); }
+  GD.addEventListener('change', () => { fDist = GD.value; fTal = ''; fillT(); renderAll(); });
+  GT.addEventListener('change', () => { fTal = GT.value; renderAll(); });
+  fillT();
+  renderAll();
+})();
+</script>
+</body>
+</html>

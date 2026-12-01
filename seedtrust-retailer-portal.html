@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+(function(){
+const D=n=>new Date(Date.now()+n*864e5).toISOString();
+const MFR='Sample Seeds Pvt. Ltd.',LIC='DEMO-LIC-0001',MFR2='Sample Seeds Co. (B)',LIC2='DEMO-LIC-0002',SHOP='Sample Agro Centre';
+const gen=[{d:'Day 1–5',t:'Keep soil moist but not flooded; do not add fertilizer yet.'},{d:'Day 5–7',t:'Check emergence. Gaps found now can still be re-sown.'},{d:'Day 7–14',t:'Watch for damping-off and pests; ask your local extension officer early.'},{d:'Day 14–30',t:'Start fertilizer only as your local officer advises.'}];
+const crop=(label,season,f,p,r,base,win)=>({label,season,imscsFloor:f,policyFloor:p,recommendedFloor:r,minPurity:98,idealMoisture:[8,12],optimalTempC:[20,30],sowingWindow:win,seedsPerAcreBase:base,oxygen:'Loose, well-drained soil — waterlogged soil starves the seed of oxygen.',light:'Not needed to germinate; seedlings need sun once they emerge.',firstDays:gen});
+const CROPS={version:'demo-1',crops:{cotton:crop('BT Cotton','Kharif',65,75,80,0.9,'June–July'),wheat:crop('Wheat','Rabi',85,90,92,40,'November'),paddy:crop('Paddy (Rice)','Kharif',80,85,90,20,'June–July'),soybean:crop('Soybean','Kharif',70,80,85,30,'June–July')}};
+const GEO=[
+{name:'Ahilyanagar',label:'Ahilyanagar (formerly Ahmednagar)',talukas:['Akole','Jamkhed','Karjat','Kopargaon','Nagar','Nevasa','Parner','Pathardi','Rahata','Rahuri','Sangamner','Shevgaon','Shrigonda','Shrirampur']},
+{name:'Beed',talukas:['Ambajogai','Ashti','Beed','Dharur','Georai','Kaij','Majalgaon','Parli','Patoda','Shirur (Kasar)','Wadwani']},
+{name:'Solapur',talukas:['Akkalkot','Barshi','Karmala','Madha','Malshiras','Mangalvedhe','Mohol','Pandharpur','Sangola','Solapur North','Solapur South']},
+{name:'Latur',talukas:['Ahmadpur','Ausa','Chakur','Deoni','Jalkot','Latur','Nilanga','Renapur','Shirur Anantpal','Udgir']},
+{name:'Yavatmal',talukas:['Arni','Babhulgaon','Darwha','Digras','Ghatanji','Kalamb','Kelapur (Pandharkawada)','Mahagaon','Maregaon','Ner','Pusad','Ralegaon','Umarkhed','Wani','Yavatmal','Zari Jamani']},
+{name:'Jalna',talukas:['Ambad','Badnapur','Bhokardan','Ghansawangi','Jafrabad','Jalna','Mantha','Partur']}];
+const SG='State government & public sector laboratories';
+const LABS=[
+{id:'mahabeej-jalna',group:SG,type:'state',name:'MAHABEEJ Quality Control Laboratory (Jalna Zone)',loc:'Jalna, Maharashtra',acc:'NABL-accredited',role:'Established in 2020. Primary processing centre for Jalna and Beed districts.'},
+{id:'mahabeej-parbhani',group:SG,type:'state',name:'MAHABEEJ Seed Testing Laboratory (Parbhani Hub)',loc:'Masoom Colony, Parbhani, Maharashtra',acc:'—',role:'Zonal coordinator for cross-district validation for Latur and adjacent eastern talukas.'},
+{id:'state-nagpur',group:SG,type:'state',name:'State Seed Testing Laboratory (Nagpur Zone)',loc:'Nagpur, Maharashtra',acc:'NABL-accredited',role:'Operating since 1964. Processes regulatory cotton and soybean samples from Yavatmal district.'},
+{id:'pdkv-akola',group:SG,type:'state',name:'Dr. PDKV State Seed Technology Research & Testing Unit (Akola Hub)',loc:'Akola, Maharashtra',acc:'—',role:'Works with the State Government on agency trials. Seed physiology and genetic purity testing for western Vidarbha, including Yavatmal.'},
+{id:'megha-ahilyanagar',group:'Commercial laboratories — Ahilyanagar district',type:'commercial',name:'Megha Analytical and Research Lab',loc:'Ahilyanagar',acc:'—',role:'Commercial agricultural testing and seed value analysis.'},
+{id:'zeal-ahilyanagar',group:'Commercial laboratories — Ahilyanagar district',type:'commercial',name:'Zeal Biologicals',loc:'L&T Colony, MIDC, Ahilyanagar',acc:'—',role:'Biological and purity analysis of local seed crops.'},
+{id:'hightech-latur',group:'Commercial laboratories — Latur district',type:'commercial',name:'High Tech Lab (Latur Central)',loc:'Latur',acc:'—',role:'Testing for local seed production companies and farmer seed lots.'},
+{id:'phule-latur',group:'Commercial laboratories — Latur district',type:'commercial',name:'Mahatma Phule Seeds Research and Development Hub',loc:'Latur',acc:'—',role:'Public-private research wing assisting local pulse and grain seed analysis.'},
+{id:'shlok-jalna',group:'Commercial laboratories — Jalna district',type:'commercial',name:'Shlok Food & Seed Testing Laboratory',loc:'Chhatrapati Sambhajinagar, Maharashtra',acc:'—',role:'Genetic and physical purity grading for regional distributors.'},
+{id:'ullmann-jalna',group:'Commercial laboratories — Jalna district',type:'commercial',name:'Ullmann Laboratories Pvt. Ltd.',loc:'Gangapur Jahagir, Kubhephal, Maharashtra',acc:'—',role:'—'}];
+const labName=id=>{const l=LABS.find(x=>x.id===id);return l?l.name:'—'};
+const mk=(id,c,v,st,x)=>Object.assign({id,crop:c,variety:v,manufacturer:MFR,mfrLicence:LIC,status:st,qty:2000,vigor:'High',weight:160,lab:'mahabeej-jalna',testDate:D(-30),sampleSize:400,method:'ISTA',mfgDate:D(-45),createdAt:D(-40)},x);
+const SEED={batches:[
+ mk('CTN-0001','cotton','Sample Cotton Hybrid A','certified',{germ:88,purity:98.4,moisture:9,validUntil:D(240)}),
+ mk('CTN-0002','cotton','Sample Cotton Hybrid B','pending',{lab:'mahabeej-parbhani',germ:86,purity:98.2,moisture:9,testDate:D(-3)}),
+ mk('CTN-0003','cotton','Sample Cotton Hybrid C','certified',{manufacturer:MFR2,mfrLicence:LIC2,lab:'megha-ahilyanagar',germ:70,purity:98.1,moisture:10,validUntil:D(200)}),
+ mk('CTN-0004','cotton','Sample Cotton Hybrid D','awaiting_lab',{lab:'state-nagpur',testDate:null}),
+ mk('CTN-0005','wheat','Sample Wheat Variety','certified',{lab:'zeal-ahilyanagar',germ:90,purity:99,moisture:10,validUntil:D(220)}),
+ mk('CTN-0006','cotton','Sample Cotton Hybrid E','certified',{manufacturer:MFR2,mfrLicence:LIC2,lab:'hightech-latur',germ:81,purity:98.3,moisture:9,validUntil:D(-10)}),
+ mk('CTN-0007','soybean','Sample Soybean Variety','awaiting_lab',{testDate:null})],
+ complaints:[{caseNo:'SC-1001',serial:'CTN-0001',shop:SHOP,type:'Checked genuine, but germination failed',district:'Jalna',taluka:'Jalna',status:'Open',at:D(-2)},{caseNo:'SC-1002',serial:'CTN-0099',type:'Batch number not found / tag looks counterfeit',district:'Yavatmal',taluka:'Wani',status:'Open',at:D(-1)},{caseNo:'SC-1003',serial:'CTN-0003',type:'Checked genuine, but germination failed',district:'Solapur',taluka:'Barshi',status:'Open',at:D(-1)}],
+ sales:[{batch:'CTN-0001',qty:2,buyer:'Ramesh Patil',village:'Sample village',mobile:'9876543210',shop:SHOP,district:'Jalna',taluka:'Jalna',at:D(-6)},{batch:'CTN-0001',qty:1,buyer:'Sunita More',village:'Sample village',mobile:'',shop:SHOP,district:'Jalna',taluka:'Jalna',at:D(-4)},{batch:'CTN-0006',qty:3,buyer:'Ganesh Rathod',village:'Sample village',mobile:'9822012345',shop:SHOP,district:'Jalna',taluka:'Jalna',at:D(-20)}],
+ inventory:[{batch:'CTN-0001',variety:'Sample Cotton Hybrid A',bags:50,validUntil:D(240)},{batch:'CTN-0005',variety:'Sample Wheat Variety',bags:30,validUntil:D(220)}],
+ blacklist:[],recalls:[{batch:'CTN-0006',reason:'Failed post-market germination test',at:D(-5)}],
+ checks:[{id:'CTN-0099',found:false,district:'Yavatmal',taluka:'Wani',at:D(-1)},{id:'CTN-0099',found:false,district:'Yavatmal',taluka:'Wani',at:D(-1)},{id:'CTN-0099',found:false,district:'Beed',taluka:'Georai',at:D(-1)},{id:'CTN-0001',found:true,district:'Jalna',taluka:'Bhokardan',at:D(-1)},{id:'CTN-0003',found:true,district:'Latur',taluka:'Udgir',at:D(-1)},{id:'CTN-0005',found:true,district:'Ahilyanagar',taluka:'Sangamner',at:D(-1)}],
+ audit:[],
+ farmers:[{mobile:'9876543210',name:'Ramesh Patil',village:'Sample village',district:'Jalna',taluka:'Bhokardan',landHectares:1.6,category:'Small',pmkisanLinked:true,pmfbyEnrolled:true,kccLinked:false},{mobile:'9822012345',name:'Ganesh Rathod',village:'Sample village',district:'Yavatmal',taluka:'Digras',landHectares:3.2,category:'Medium',pmkisanLinked:true,pmfbyEnrolled:false,kccLinked:true},{mobile:'9890011223',name:'Sunita More',village:'Sample village',district:'Beed',taluka:'Georai',landHectares:0.8,category:'Marginal',pmkisanLinked:false,pmfbyEnrolled:false,kccLinked:false}]};
+const KEY='seedtrust-demo-v2';
+const fresh=()=>{const s=JSON.parse(JSON.stringify(SEED));s.meta={seq:8,cases:1003,prev:'0000'};return s};
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.batches)S=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const SCHEMES=[
+ {name:'PM-KISAN',full:'Pradhan Mantri Kisan Samman Nidhi',criteria:'Landholding farmer family, enrolled and Aadhaar-seeded.',benefit:'₹6,000 a year in three instalments.',check:f=>!!f.pmkisanLinked},
+ {name:'PMFBY',full:'Pradhan Mantri Fasal Bima Yojana',criteria:'Crop insured for the season before the cut-off date.',benefit:'Claim for yield loss, including failed sowing.',check:f=>!!f.pmfbyEnrolled},
+ {name:'KCC',full:'Kisan Credit Card',criteria:'Farmer with a linked Kisan Credit Card account.',benefit:'Short-term crop credit at concessional interest.',check:f=>!!f.kccLinked},
+ {name:'Soil Health Card',full:'Soil Health Card Scheme',criteria:'Open to every farmer.',benefit:'Free soil test and fertilizer advice.',check:f=>true}];
+window.__SCHEMES=SCHEMES;window.__ws=new Set();window.__GEO=GEO;window.__LABS=LABS;window.__labName=labName;
+const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0')};
+function audit(actor,action,detail){const at=new Date().toISOString(),h=hash(S.meta.prev+actor+action+detail+at);S.audit.push({at,actor,action,detail,hash:h,prev:S.meta.prev});S.meta.prev=h}
+if(!S.audit.length){audit('Sample Seeds Pvt. Ltd.','Batch registered','CTN-0001');audit('MAHABEEJ Quality Control Laboratory (Jalna Zone)','Lab result','CTN-0001 germ 88%');audit('Certification Authority','Certified','CTN-0001');save()}
+const snap=()=>{const s=JSON.parse(JSON.stringify(S));s.schemes=SCHEMES;return s};
+const bcast=()=>{const m=JSON.stringify({type:'state',state:snap()});window.__ws.forEach(w=>w.onmessage&&w.onmessage({data:m}))};
+const find=id=>S.batches.find(b=>b.id===id);
+const U={};
+function ussd(b){const s=U[b.sessionId]||(U[b.sessionId]={step:0}),i=(b.input||'').trim();
+ if(s.step===0){s.step=1;return{text:'SeedTrust\n1. Check a batch\n2. Exit',end:false}}
+ if(s.step===1){if(i==='1'){s.step=2;return{text:'Enter batch number (digits only, e.g. 0001), then #',end:false}}return{text:'Thank you.',end:true}}
+ if(s.step===2){const id='CTN-'+i.replace(/\D/g,'').padStart(4,'0'),bt=find(id);
+  S.checks.push({id,found:!!(bt&&bt.status==='certified'),district:'',taluka:'',at:new Date().toISOString()});bcast();
+  if(!bt||bt.status!=='certified')return{text:'Batch '+id+' NOT FOUND. Do not buy this bag. Report it to the district seed officer.',end:true};
+  if(S.recalls.some(r=>r.batch===id)||new Date()>new Date(bt.validUntil))return{text:'Batch '+id+' is RECALLED or EXPIRED. Do not buy or plant it.',end:true};
+  s.b=bt;s.step=3;return{text:'Batch OK. Germ '+bt.germ+'% Purity '+bt.purity+'%. Your land?\n1. 1 acre\n2. 2 acres\n3. 5 acres\n4. 10 acres\n5. 20 acres',end:false}}
+ const ac=[1,2,5,10,20][parseInt(i,10)-1]||1,c=CROPS.crops[s.b.crop],pls=s.b.germ*s.b.purity/100,kg=c.seedsPerAcreBase*100/pls*ac;
+ return{text:'Sow '+kg.toFixed(1)+' kg of seed for '+ac+' acre(s). Valid till '+new Date(s.b.validUntil).toLocaleDateString('en-IN')+'. Check the bag seal.',end:true}}
+function route(p,m,b){
+ let x;
+ if(p==='/state')return{data:snap()};
+ if(p==='/crops')return{data:CROPS};
+ if(p==='/ussd')return{data:ussd(b)};
+ if(p==='/check'){S.checks.push({id:b.id,found:!!(find(b.id)&&find(b.id).status==='certified'),district:b.district,taluka:b.taluka,mobile:b.mobile,at:new Date().toISOString()});return{data:{ok:1}}}
+ if(p==='/complaint'){const c={caseNo:'SC-'+(++S.meta.cases),serial:b.serial,shop:b.shop,type:b.type,notes:b.notes,district:b.district,taluka:b.taluka,status:'Open',at:new Date().toISOString()};S.complaints.push(c);return{data:{caseNo:c.caseNo}}}
+ if(x=p.match(/^\/complaint\/(.+)\/status$/)){const c=S.complaints.find(c=>c.caseNo===x[1]);if(c){c.status=b.status;audit('Certification Authority','Complaint '+b.status,x[1])}return{data:{ok:1}}}
+ if(p==='/batch'){if(!CROPS.crops[b.crop])return{err:'Unknown crop'};if(!LABS.some(l=>l.id===b.lab))return{err:'Choose a testing laboratory'};const id='CTN-'+String(S.meta.seq++).padStart(4,'0');const nb={id,crop:b.crop,variety:b.variety,qty:b.qty,manufacturer:b.manufacturer,mfrLicence:b.mfrLicence,status:'awaiting_lab',lab:b.lab,mfgDate:new Date().toISOString(),createdAt:new Date().toISOString()};S.batches.push(nb);audit(b.manufacturer,'Batch registered',id);return{data:nb}}
+ if(p==='/lab/result'){const t=find(b.id);if(!t||t.status!=='awaiting_lab')return{err:'This batch is not waiting for lab results'};if(b.labId!==t.lab)return{err:'This sample is assigned to a different laboratory'};
+  if(![b.germ,b.purity,b.moisture].every(v=>typeof v==='number'&&v>=0&&v<=100))return{err:'Germination, purity and moisture must be between 0 and 100'};
+  Object.assign(t,{germ:b.germ,purity:b.purity,moisture:b.moisture,vigor:b.vigor,weight:b.weight,testDate:new Date().toISOString(),sampleSize:b.sampleSize,method:b.method,sampleCode:b.sampleCode,status:'pending'});audit(labName(t.lab),'Lab result',b.id+' germ '+b.germ+'% purity '+b.purity+'%');return{data:t}}
+ if(x=p.match(/^\/approve\/(.+)$/)){const t=find(x[1]);if(!t||t.status!=='pending')return{err:'Batch is not waiting for certification'};const c=CROPS.crops[t.crop];
+  if(t.germ<c.imscsFloor)return{err:'Germination '+t.germ+'% is below the '+c.imscsFloor+'% legal floor'};
+  if(t.purity<c.minPurity)return{err:'Purity '+t.purity+'% is below the '+c.minPurity+'% minimum'};
+  t.status='certified';t.validUntil=new Date(+new Date(t.testDate)+270*864e5).toISOString();audit('Certification Authority','Certified',t.id);return{data:t}}
+ if(x=p.match(/^\/reject\/(.+)$/)){const t=find(x[1]);if(t){t.status='rejected';t.rejectReason=b.reason;audit('Certification Authority','Rejected',t.id+' — '+b.reason)}return{data:{ok:1}}}
+ if(p==='/inventory'){S.inventory.push({batch:b.batch,variety:b.variety,bags:b.bags,validUntil:b.validUntil});return{data:{ok:1}}}
+ if(p==='/sale'){S.sales.push(Object.assign({},b,{at:new Date().toISOString()}));return{data:{ok:1}}}
+ if(p==='/blacklist'){S.blacklist.push({type:b.type,id:b.id,reason:b.reason,at:new Date().toISOString()});audit('Certification Authority','Blacklisted',b.type+' '+b.id);return{data:{ok:1}}}
+ if(p==='/recall'){S.recalls.push({batch:b.batch,reason:b.reason,at:new Date().toISOString()});audit('Certification Authority','Recall',b.batch+' — '+b.reason);return{data:{ok:1}}}
+ return{err:'Unknown route '+p}}
+window.__api=async(u,o)=>{o=o||{};const p=String(u).slice(String(u).indexOf('/api')+4).split('?')[0];
+ const r=route(p,o.method||'GET',o.body?JSON.parse(o.body):{});if((o.method||'GET')!=='GET'&&!r.err){save();bcast()}
+ return{ok:!r.err,status:r.err?400:200,json:async()=>r.err?{error:r.err}:r.data}};
+window.addEventListener('storage',e=>{if(e.key!==KEY)return;S=e.newValue?JSON.parse(e.newValue):fresh();bcast()});
+document.addEventListener('DOMContentLoaded',()=>{const b=document.createElement('button');b.textContent='Reset demo data';b.style.cssText='position:fixed;right:10px;bottom:10px;z-index:9;font-size:11px;padding:5px 9px;border-radius:6px;border:1px solid #bbb;background:#fff;color:#333;opacity:.85;cursor:pointer';b.onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()};document.body.appendChild(b)});
+})();
+
+window.fetch=function(u,o){return window.__api(u,o)};
+window.WebSocket=function(){var me=this;me.close=function(){};window.__ws.add(me);setTimeout(function(){me.onopen&&me.onopen()},0)};
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SeedTrust — Retailer Desktop</title>
+<style>
+  :root{
+    --bg:#FAF7F0; --ink:#1E1B16; --ink-soft:#5C5445; --paper:#FFF; --line:#E6DED0;
+    --leaf:#2F6B3D; --leaf-bg:#E6F0E4; --rust:#A83226; --rust-bg:#F8E6E2;
+    --mustard:#A96C15; --mustard-bg:#F7EFDA; --ret:#7A5B1E; --ret-bg:#F5EEDB;
+    --font-display: Georgia, 'Noto Serif', serif;
+    --font-body: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --font-mono: 'Courier New', ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);-webkit-font-smoothing:antialiased;}
+  .appbar{background:var(--ret);color:#fff;padding:10px 18px;display:flex;align-items:center;gap:14px;font-size:13px;}
+  .appbar .logo{font-family:var(--font-display);font-size:16px;font-weight:600;}
+  .appbar .appname{opacity:.85;}
+  .appbar .spacer{flex:1;}
+  .appbar .sync{font-size:11.5px;display:inline-flex;align-items:center;gap:6px;opacity:.9;}
+  .appbar .sync .dot{width:7px;height:7px;border-radius:50%;background:#c8b184;}
+  .appbar .sync.online .dot{background:#7fe089;}
+  .appbar .sync.offline .dot{background:#e07a7a;}
+  .appbar .code{font-family:var(--font-mono);font-size:11.5px;background:rgba(255,255,255,.14);padding:3px 9px;border-radius:100px;}
+  .appbar .role{background:rgba(255,255,255,.15);padding:3px 10px;border-radius:100px;font-size:11px;font-weight:600;}
+  .wrap{max-width:1100px;margin:0 auto;padding:22px 20px 60px;}
+  .layout{display:grid;grid-template-columns:220px 1fr;gap:18px;}
+  @media(max-width:760px){.layout{grid-template-columns:1fr;}}
+  .sidebar{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px;height:fit-content;position:sticky;top:18px;}
+  .sidebar button{display:block;width:100%;text-align:left;background:none;border:none;font-family:var(--font-body);font-size:13px;color:var(--ink-soft);padding:9px 12px;border-radius:7px;cursor:pointer;font-weight:600;}
+  .sidebar button:hover{background:var(--ret-bg);color:var(--ret);}
+  .sidebar button.active{background:var(--ret);color:#fff;}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:14px;}
+  .card h2{font-family:var(--font-display);font-weight:600;font-size:17px;margin:0 0 4px;}
+  .card .desc{color:var(--ink-soft);font-size:12.5px;line-height:1.5;margin-bottom:14px;}
+  label{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);margin-bottom:4px;margin-top:12px;}
+  label:first-child{margin-top:0;}
+  input,select,textarea{width:100%;padding:8px 11px;border:1px solid var(--line);border-radius:6px;font-family:var(--font-body);font-size:13px;background:#FCFBF7;color:var(--ink);}
+  textarea{resize:vertical;min-height:60px;}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--ret);outline-offset:1px;}
+  .row{display:flex;gap:12px;flex-wrap:wrap;}
+  .row > div{flex:1;min-width:150px;}
+  .btn{font-family:var(--font-body);font-weight:600;font-size:13px;padding:9px 16px;border-radius:6px;border:none;cursor:pointer;margin-top:14px;}
+  .btn-primary{background:var(--ret);color:#fff;}
+  .btn-primary:hover{background:#5f4717;}
+  .btn-outline{background:none;border:1px solid var(--line);color:var(--ink);}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px;}
+  th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);border-bottom:1px solid var(--line);padding:7px 9px;font-weight:600;}
+  td{padding:8px 9px;border-bottom:1px solid var(--line);}
+  tr:last-child td{border-bottom:none;}
+  .pill{display:inline-block;padding:2px 9px;border-radius:100px;font-size:10.5px;font-weight:600;}
+  .pill-green{background:var(--leaf-bg);color:var(--leaf);}
+  .pill-yellow{background:var(--mustard-bg);color:var(--mustard);}
+  .pill-red{background:var(--rust-bg);color:var(--rust);}
+  .mono{font-family:var(--font-mono);font-size:11.5px;}
+  .empty{color:var(--ink-soft);font-size:12.5px;padding:14px 0;text-align:center;}
+  .verdict{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:10px;margin-top:14px;}
+  .verdict .vdot{width:44px;height:44px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;font-weight:700;}
+  .verdict .vtxt b{font-family:var(--font-display);font-size:17px;display:block;}
+  .verdict .vtxt span{font-size:12px;color:var(--ink-soft);}
+  .verdict.green{background:var(--leaf-bg);}
+  .verdict.green .vdot{background:var(--leaf);}
+  .verdict.yellow{background:var(--mustard-bg);}
+  .verdict.yellow .vdot{background:var(--mustard);}
+  .verdict.red{background:var(--rust-bg);}
+  .verdict.red .vdot{background:var(--rust);}
+  .notice{background:var(--ret-bg);border:1px solid #E6D9B5;border-radius:8px;padding:10px 13px;font-size:12px;color:var(--ret);line-height:1.5;margin-bottom:12px;}
+  .notice b{display:block;font-size:11px;text-transform:uppercase;margin-bottom:3px;letter-spacing:.04em;}
+  footer{margin-top:30px;font-size:11px;color:var(--ink-soft);text-align:center;line-height:1.6;}
+</style>
+<script>
+(function(){
+var L=["en","mr","hi","bn","gu","kn","ml","or","pa","ta","te","ur","as"];
+var NAME={en:"English",mr:"मराठी",hi:"हिंदी",bn:"বাংলা",gu:"ગુજરાતી",kn:"ಕನ್ನಡ",ml:"മലയാളം",or:"ଓଡ଼ିଆ",pa:"ਪੰਜਾਬੀ",ta:"தமிழ்",te:"తెలుగు",ur:"اردو",as:"অসমীয়া"};
+var D=Object.assign({"lbl_batch": ["Batch / lot number", "बॅच / लॉट क्रमांक", "बैच / लॉट नंबर", "ব্যাচ / লট নম্বর", "બેચ / લોટ નંબર", "ಬ್ಯಾಚ್ / ಲಾಟ್ ಸಂಖ್ಯೆ", "ബാച്ച് / ലോട്ട് നമ്പർ", "ବ୍ୟାଚ୍ / ଲଟ୍ ନମ୍ବର", "ਬੈਚ / ਲਾਟ ਨੰਬਰ", "தொகுதி / லாட் எண்", "బ్యాచ్ / లాట్ నంబర్", "بیچ / لاٹ نمبر", "বেচ / লট নম্বৰ"], "lbl_district": ["Your district", "तुमचा जिल्हा", "आपका जिला", "আপনার জেলা", "તમારો જિલ્લો", "ನಿಮ್ಮ ಜಿಲ್ಲೆ", "നിങ്ങളുടെ ജില്ല", "ଆପଣଙ୍କ ଜିଲ୍ଲା", "ਤੁਹਾਡਾ ਜ਼ਿਲ੍ਹਾ", "உங்கள் மாவட்டம்", "మీ జిల్లా", "آپ کا ضلع", "আপোনাৰ জিলা"], "lbl_taluka": ["Your taluka", "तुमचा तालुका", "आपका तालुका", "আপনার তালুক", "તમારો તાલુકો", "ನಿಮ್ಮ ತಾಲ್ಲೂಕು", "നിങ്ങളുടെ താലൂക്ക്", "ଆପଣଙ୍କ ତହସିଲ", "ਤੁਹਾਡੀ ਤਹਿਸੀਲ", "உங்கள் வட்டம்", "మీ తాలూకా", "آپ کی تحصیل", "আপোনাৰ তালুক"], "v_nf": ["Not found in certification records", "प्रमाणीकरण नोंदींमध्ये सापडले नाही", "प्रमाणन रिकॉर्ड में नहीं मिला", "সনদ রেকর্ডে পাওয়া যায়নি", "પ્રમાણન રેકોર્ડમાં મળ્યું નથી", "ಪ್ರಮಾಣೀಕರಣ ದಾಖಲೆಗಳಲ್ಲಿ ಸಿಗಲಿಲ್ಲ", "സർട്ടിഫിക്കേഷൻ രേഖകളിൽ കണ്ടെത്തിയില്ല", "ପ୍ରମାଣନ ରେକର୍ଡରେ ମିଳିଲା ନାହିଁ", "ਪ੍ਰਮਾਣਨ ਰਿਕਾਰਡ ਵਿੱਚ ਨਹੀਂ ਮਿਲਿਆ", "சான்றளிப்புப் பதிவுகளில் இல்லை", "ధృవీకరణ రికార్డుల్లో లేదు", "تصدیقی ریکارڈ میں نہیں ملا", "প্ৰমাণন নথিত পোৱা নগ'ল"], "f_valid": ["Valid until", "पर्यंत वैध", "तक मान्य", "পর্যন্ত বৈধ", "સુધી માન્ય", "ವರೆಗೆ ಮಾನ್ಯ", "വരെ സാധുത", "ପର୍ଯ୍ୟନ୍ତ ବୈଧ", "ਤੱਕ ਵੈਧ", "செல்லுபடியாகும் நாள்", "వరకు చెల్లుతుంది", "تک کارآمد", "পৰ্যন্ত বৈধ"], "enter_batch": ["Enter the batch number", "बॅच क्रमांक टाका", "बैच नंबर दर्ज करें", "ব্যাচ নম্বর লিখুন", "બેચ નંબર લખો", "ಬ್ಯಾಚ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ", "ബാച്ച് നമ്പർ നൽകുക", "ବ୍ୟାଚ୍ ନମ୍ବର ଦିଅନ୍ତୁ", "ਬੈਚ ਨੰਬਰ ਦਰਜ ਕਰੋ", "தொகுதி எண்ணை உள்ளிடவும்", "బ్యాచ్ నంబర్ నమోదు చేయండి", "بیچ نمبر درج کریں", "বেচ নম্বৰ লিখক"], "ct1": ["Batch number not found / tag looks counterfeit", "बॅच क्रमांक सापडला नाही / टॅग बनावट दिसतो", "बैच नंबर नहीं मिला / टैग नकली लगता है", "ব্যাচ নম্বর পাওয়া যায়নি / ট্যাগ নকল মনে হচ্ছে", "બેચ નંબર મળ્યો નહીં / ટેગ નકલી લાગે છે", "ಬ್ಯಾಚ್ ಸಂಖ್ಯೆ ಸಿಗಲಿಲ್ಲ / ಟ್ಯಾಗ್ ನಕಲಿ ಎನಿಸುತ್ತದೆ", "ബാച്ച് നമ്പർ കണ്ടെത്തിയില്ല / ടാഗ് വ്യാജമെന്ന് തോന്നുന്നു", "ବ୍ୟାଚ୍ ନମ୍ବର ମିଳିଲା ନାହିଁ / ଟ୍ୟାଗ୍ ନକଲି ଲାଗୁଛି", "ਬੈਚ ਨੰਬਰ ਨਹੀਂ ਮਿਲਿਆ / ਟੈਗ ਨਕਲੀ ਲੱਗਦਾ ਹੈ", "தொகுதி எண் கிடைக்கவில்லை / குறிச்சொல் போலியாகத் தெரிகிறது", "బ్యాచ్ నంబర్ కనబడలేదు / ట్యాగ్ నకిలీగా ఉంది", "بیچ نمبر نہیں ملا / ٹیگ جعلی لگتا ہے", "বেচ নম্বৰ পোৱা নগ'ল / টেগ নকল যেন লাগে"], "ct2": ["Certificate expired but still being sold", "प्रमाणपत्राची मुदत संपली तरी विक्री सुरू आहे", "प्रमाणपत्र की अवधि खत्म, फिर भी बिक्री जारी", "সনদের মেয়াদ শেষ, তবু বিক্রি হচ্ছে", "પ્રમાણપત્રની મુદત પૂરી છતાં વેચાણ ચાલુ", "ಪ್ರಮಾಣಪತ್ರದ ಅವಧಿ ಮುಗಿದರೂ ಮಾರಾಟ ನಡೆಯುತ್ತಿದೆ", "സർട്ടിഫിക്കറ്റ് കാലാവധി കഴിഞ്ഞിട്ടും വിൽക്കുന്നു", "ପ୍ରମାଣପତ୍ରର ମିଆଦ ଶେଷ, ତଥାପି ବିକ୍ରି ଚାଲିଛି", "ਸਰਟੀਫਿਕੇਟ ਦੀ ਮਿਆਦ ਖ਼ਤਮ, ਫਿਰ ਵੀ ਵਿਕਰੀ ਜਾਰੀ", "சான்றிதழ் காலாவதியாகியும் விற்பனை நடக்கிறது", "సర్టిఫికెట్ గడువు ముగిసినా అమ్ముతున్నారు", "سرٹیفکیٹ کی میعاد ختم، پھر بھی فروخت جاری", "প্ৰমাণপত্ৰৰ ম্যাদ শেষ, তথাপি বিক্ৰী চলি আছে"], "ct3": ["Checked genuine, but germination failed", "तपासणीत खरे ठरले, पण उगवण झाली नाही", "जाँच में असली निकला, पर अंकुरण नहीं हुआ", "যাচাইয়ে আসল, কিন্তু অঙ্কুরোদগম হয়নি", "તપાસમાં સાચું, પણ ઉગાવો થયો નહીં", "ಪರಿಶೀಲನೆಯಲ್ಲಿ ಅಸಲಿ, ಆದರೆ ಮೊಳಕೆ ಬರಲಿಲ್ಲ", "പരിശോധനയിൽ യഥാർഥം, പക്ഷേ മുളച്ചില്ല", "ଯାଞ୍ଚରେ ଅସଲି, କିନ୍ତୁ ଅଙ୍କୁରଣ ହେଲା ନାହିଁ", "ਜਾਂਚ ਵਿੱਚ ਅਸਲੀ, ਪਰ ਉੱਗਿਆ ਨਹੀਂ", "சரிபார்ப்பில் உண்மையானது, ஆனால் முளைக்கவில்லை", "తనిఖీలో నిజమైనది, కానీ మొలకెత్తలేదు", "جانچ میں اصلی، مگر اگا نہیں", "পৰীক্ষাত আচল, কিন্তু অংকুৰণ নহ'ল"], "ct4": ["Retailer refused to show the certification tag", "विक्रेत्याने प्रमाणीकरण टॅग दाखवला नाही", "विक्रेता ने प्रमाणन टैग दिखाने से मना किया", "বিক্রেতা সনদ ট্যাগ দেখাতে অস্বীকার করেছেন", "વેપારીએ પ્રમાણન ટેગ બતાવવાની ના પાડી", "ಮಾರಾಟಗಾರ ಪ್ರಮಾಣೀಕರಣ ಟ್ಯಾಗ್ ತೋರಿಸಲು ನಿರಾಕರಿಸಿದರು", "വിൽപ്പനക്കാരൻ സർട്ടിഫിക്കേഷൻ ടാഗ് കാണിക്കാൻ വിസമ്മതിച്ചു", "ବିକ୍ରେତା ପ୍ରମାଣନ ଟ୍ୟାଗ୍ ଦେଖାଇବାକୁ ମନା କଲେ", "ਵਿਕਰੇਤਾ ਨੇ ਪ੍ਰਮਾਣਨ ਟੈਗ ਦਿਖਾਉਣ ਤੋਂ ਇਨਕਾਰ ਕੀਤਾ", "விற்பனையாளர் சான்றளிப்பு குறிச்சொல்லைக் காட்ட மறுத்தார்", "విక్రేత సర్టిఫికేషన్ ట్యాగ్ చూపడానికి నిరాకరించారు", "فروخت کنندہ نے تصدیقی ٹیگ دکھانے سے انکار کیا", "বিক্ৰেতাই প্ৰমাণন টেগ দেখুৱাবলৈ অস্বীকাৰ কৰিলে"], "ct5": ["Bag seal was broken or tampered", "पिशवीची सील तुटलेली किंवा छेडछाड केलेली होती", "थैली की सील टूटी या छेड़छाड़ की हुई थी", "ব্যাগের সিল ভাঙা বা নষ্ট করা ছিল", "થેલીની સીલ તૂટેલી કે છેડછાડ કરેલી હતી", "ಚೀಲದ ಸೀಲ್ ಒಡೆದಿತ್ತು ಅಥವಾ ತಿದ್ದಲಾಗಿತ್ತು", "ബാഗിന്റെ സീൽ പൊട്ടിയതോ കൃത്രിമം കാണിച്ചതോ ആയിരുന്നു", "ବ୍ୟାଗର ସିଲ୍ ଭଙ୍ଗା ବା ଛେଡ଼ଛାଡ଼ ହୋଇଥିଲା", "ਥੈਲੇ ਦੀ ਸੀਲ ਟੁੱਟੀ ਜਾਂ ਛੇੜਛਾੜ ਕੀਤੀ ਹੋਈ ਸੀ", "பையின் சீல் உடைந்திருந்தது அல்லது சேதப்படுத்தப்பட்டிருந்தது", "బ్యాగ్ సీల్ తెగిపోయింది లేదా ట్యాంపర్ చేయబడింది", "تھیلے کی سیل ٹوٹی یا چھیڑی ہوئی تھی", "বেগৰ চীল ভঙা বা হেৰফেৰ কৰা আছিল"], "acre": ["acre", "एकर", "एकड़", "একর", "એકર", "ಎಕರೆ", "ഏക്കർ", "ଏକର", "ਏਕੜ", "ஏக்கர்", "ఎకరం", "ایکڑ", "একৰ"]},{
+role_r:["RETAILER","विक्रेता","विक्रेता","বিক্রেতা","વેપારી","ಮಾರಾಟಗಾರ","വിൽപ്പനക്കാരൻ","ବିକ୍ରେତା","ਵਿਕਰੇਤਾ","விற்பனையாளர்","విక్రేత","فروخت کنندہ","বিক্ৰেতা"],
+r_app:["Retailer Desktop","विक्रेता डेस्कटॉप","विक्रेता डेस्कटॉप","বিক্রেতা","વેપારી","ಮಾರಾಟಗಾರ","വിൽപ്പനക്കാരൻ","ବିକ୍ରେତା","ਵਿਕਰੇਤਾ","விற்பனையாளர்","విక్రేత","فروخت کنندہ","বিক্ৰেতা"],
+shop:["Shop","दुकान","दुकान","দোকান","દુકાન","ಅಂಗಡಿ","കട","ଦୋକାନ","ਦੁਕਾਨ","கடை","దుకాణం","دکان","দোকান"],
+nav_scan:["Check incoming","येणारा माल तपासा","आने वाला माल जाँचें","আসা মাল যাচাই","આવતો માલ તપાસો","ಬರುವ ಸರಕು ಪರಿಶೀಲನೆ","വരുന്ന സ്റ്റോക്ക് പരിശോധന","ଆସୁଥିବା ମାଲ ଯାଞ୍ଚ","ਆਉਂਦਾ ਮਾਲ ਜਾਂਚ","வரும் சரக்கு சோதனை","వచ్చే సరుకు తనిఖీ","آنے والا مال جانچ","অহা মাল পৰীক্ষা"],
+nav_inv:["Inventory","साठा","स्टॉक","মজুত","સ્ટોક","ದಾಸ್ತಾನು","സ്റ്റോക്ക്","ମହଜୁଦ","ਸਟਾਕ","இருப்பு","నిల్వ","اسٹاک","মজুত"],
+nav_sales:["Sales ledger","विक्री खाते","बिक्री बही","বিক্রির খাতা","વેચાણ ખાતાવહી","ಮಾರಾಟ ಲೆಡ್ಜರ್","വിൽപ്പന ലെഡ്ജർ","ବିକ୍ରି ଖାତା","ਵਿਕਰੀ ਖਾਤਾ","விற்பனை பேரேடு","అమ్మకాల ఖాతా","فروخت کھاتہ","বিক্ৰী বহী"],
+nav_alerts:["Alerts","सूचना","अलर्ट","সতর্কতা","ચેતવણીઓ","ಎಚ್ಚರಿಕೆಗಳು","അറിയിപ്പുകൾ","ସୂଚନା","ਚੇਤਾਵਨੀਆਂ","எச்சரிக்கைகள்","హెచ్చరికలు","الرٹس","সতৰ্কবাণী"],
+nav_comp:["Complaints","तक्रारी","शिकायतें","অভিযোগ","ફરિયાદો","ದೂರುಗಳು","പരാതികൾ","ଅଭିଯୋଗ","ਸ਼ਿਕਾਇਤਾਂ","புகார்கள்","ఫిర్యాదులు","شکایات","অভিযোগ"],
+r_h1:["Verify incoming stock","येणारा माल पडताळा","आने वाले माल की जाँच","আসা মাল যাচাই করুন","આવતા માલની ચકાસણી","ಬರುವ ಸರಕು ಪರಿಶೀಲಿಸಿ","വരുന്ന സ്റ്റോക്ക് പരിശോധിക്കുക","ଆସୁଥିବା ମାଲ ଯାଞ୍ଚ କରନ୍ତୁ","ਆਉਂਦੇ ਮਾਲ ਦੀ ਜਾਂਚ","வரும் சரக்கை சரிபார்க்கவும்","వచ్చే సరుకును తనిఖీ చేయండి","آنے والے مال کی جانچ","অহা মাল পৰীক্ষা কৰক"],
+r_d1:["Enter the batch number on the bag. Checks certification, expiry, recall and counterfeit flags.","पिशवीवरील बॅच क्रमांक टाका. प्रमाणीकरण, मुदत, परत मागवणे व बनावट सूचना तपासल्या जातात.","थैली पर लिखा बैच नंबर दर्ज करें। प्रमाणन, अवधि, रिकॉल और नकली संकेत जाँचे जाते हैं।"],
+lbl_bags:["Bags received","मिळालेल्या पिशव्या","प्राप्त थैलियाँ","প্রাপ্ত ব্যাগ","મળેલી થેલીઓ","ಬಂದ ಚೀಲಗಳು","ലഭിച്ച ബാഗുകൾ","ମିଳିଥିବା ବ୍ୟାଗ","ਮਿਲੇ ਥੈਲੇ","பெற்ற பைகள்","వచ్చిన బస్తాలు","موصول تھیلے","পোৱা বেগ"],
+btn_rverify:["Verify & add to inventory","तपासा व साठ्यात जोडा","जाँचें और स्टॉक में जोड़ें","যাচাই করে মজুতে যোগ করুন","ચકાસો અને સ્ટોકમાં ઉમેરો","ಪರಿಶೀಲಿಸಿ ದಾಸ್ತಾನಿಗೆ ಸೇರಿಸಿ","പരിശോധിച്ച് സ്റ്റോക്കിൽ ചേർക്കുക","ଯାଞ୍ଚ କରି ମହଜୁଦରେ ଯୋଡ଼ନ୍ତୁ","ਜਾਂਚ ਕਰੋ ਤੇ ਸਟਾਕ ਵਿੱਚ ਜੋੜੋ","சரிபார்த்து இருப்பில் சேர்க்கவும்","తనిఖీ చేసి నిల్వకు చేర్చండి","جانچیں اور اسٹاک میں شامل کریں","পৰীক্ষা কৰি মজুতত যোগ কৰক"],
+r_h2:["Your inventory","तुमचा साठा","आपका स्टॉक","আপনার মজুত","તમારો સ્ટોક","ನಿಮ್ಮ ದಾಸ್ತಾನು","നിങ്ങളുടെ സ്റ്റോക്ക്","ଆପଣଙ୍କ ମହଜୁଦ","ਤੁਹਾਡਾ ਸਟਾਕ","உங்கள் இருப்பு","మీ నిల్వ","آپ کا اسٹاک","আপোনাৰ মজুত"],
+r_d2:["Green = ready to sell. Yellow = near expiry. Red = do not sell.","हिरवा = विक्रीस तयार. पिवळा = मुदत जवळ. लाल = विकू नका.","हरा = बिक्री के लिए तैयार। पीला = अवधि निकट। लाल = न बेचें।"],
+th_batch:["Batch","बॅच","बैच","ব্যাচ","બેચ","ಬ್ಯಾಚ್","ബാച്ച്","ବ୍ୟାଚ୍","ਬੈਚ","தொகுதி","బ్యాచ్","بیچ","বেচ"],
+th_variety:["Variety","वाण","किस्म","জাত","જાત","ತಳಿ","ഇനം","ପ୍ରକାର","ਕਿਸਮ","ரகம்","రకం","قسم","জাত"],
+th_bags:["Bags","पिशव्या","थैलियाँ","ব্যাগ","થેલી","ಚೀಲ","ബാഗ്","ବ୍ୟାଗ","ਥੈਲੇ","பைகள்","బస్తాలు","تھیلے","বেগ"],
+th_status:["Status","स्थिती","स्थिति","অবস্থা","સ્થિતિ","ಸ್ಥಿತಿ","നില","ସ୍ଥିତି","ਸਥਿਤੀ","நிலை","స్థితి","حالت","অৱস্থা"],
+th_date:["Date","तारीख","तारीख","তারিখ","તારીખ","ದಿನಾಂಕ","തീയതി","ତାରିଖ","ਤਾਰੀਖ","தேதி","తేదీ","تاریخ","তাৰিখ"],
+th_qty:["Qty","संख्या","संख्या","সংখ্যা","સંખ્યા","ಸಂಖ್ಯೆ","എണ്ണം","ସଂଖ୍ୟା","ਗਿਣਤੀ","எண்ணிக்கை","సంఖ్య","تعداد","সংখ্যা"],
+th_buyer:["Buyer","खरेदीदार","खरीदार","ক্রেতা","ખરીદનાર","ಖರೀದಿದಾರ","വാങ്ങുന്നയാൾ","କ୍ରେତା","ਖਰੀਦਦਾਰ","வாங்குபவர்","కొనుగోలుదారు","خریدار","ক্ৰেতা"],
+th_village:["Village","गाव","गाँव","গ্রাম","ગામ","ಗ್ರಾಮ","ഗ്രാമം","ଗାଁ","ਪਿੰਡ","கிராமம்","గ్రామం","گاؤں","গাঁও"],
+th_reason:["Reason","कारण","कारण","কারণ","કારણ","ಕಾರಣ","കാരണം","କାରଣ","ਕਾਰਨ","காரணம்","కారణం","وجہ","কাৰণ"],
+th_days:["Days left","उरलेले दिवस","शेष दिन","বাকি দিন","બાકી દિવસ","ಉಳಿದ ದಿನಗಳು","ബാക്കി ദിവസം","ବାକି ଦିନ","ਬਾਕੀ ਦਿਨ","மீதமுள்ள நாட்கள்","మిగిలిన రోజులు","باقی دن","বাকী দিন"],
+th_case:["Case","प्रकरण","केस","কেস","કેસ","ಪ್ರಕರಣ","കേസ്","କେସ୍","ਕੇਸ","வழக்கு","కేసు","کیس","গোচৰ"],
+th_issue:["Issue","समस्या","समस्या","সমস্যা","સમસ્યા","ಸಮಸ್ಯೆ","പ്രശ്നം","ସମସ୍ୟା","ਸਮੱਸਿਆ","சிக்கல்","సమస్య","مسئلہ","সমস্যা"],
+e_inv:["No inventory scanned yet.","अजून साठा तपासलेला नाही.","अभी तक कोई स्टॉक जाँचा नहीं गया।"],
+r_h3:["Log a sale","विक्री नोंदवा","बिक्री दर्ज करें","বিক্রি নথিভুক্ত করুন","વેચાણ નોંધો","ಮಾರಾಟ ದಾಖಲಿಸಿ","വിൽപ്പന രേഖപ്പെടുത്തുക","ବିକ୍ରି ଦାଖଲ କରନ୍ତୁ","ਵਿਕਰੀ ਦਰਜ ਕਰੋ","விற்பனையைப் பதிவு செய்க","అమ్మకాన్ని నమోదు చేయండి","فروخت درج کریں","বিক্ৰী লিপিবদ্ধ কৰক"],
+lbl_qty:["Qty (bags)","प्रमाण (पिशव्या)","संख्या (थैलियाँ)","সংখ্যা (ব্যাগ)","સંખ્યા (થેલી)","ಸಂಖ್ಯೆ (ಚೀಲ)","എണ്ണം (ബാഗ്)","ସଂଖ୍ୟା (ବ୍ୟାଗ)","ਗਿਣਤੀ (ਥੈਲੇ)","எண்ணிக்கை (பைகள்)","సంఖ్య (బస్తాలు)","تعداد (تھیلے)","সংখ্যা (বেগ)"],
+lbl_buyer:["Buyer name","खरेदीदाराचे नाव","खरीदार का नाम","ক্রেতার নাম","ખરીદનારનું નામ","ಖರೀದಿದಾರರ ಹೆಸರು","വാങ്ങുന്നയാളുടെ പേര്","କ୍ରେତାଙ୍କ ନାମ","ਖਰੀਦਦਾਰ ਦਾ ਨਾਮ","வாங்குபவர் பெயர்","కొనుగోలుదారు పేరు","خریدار کا نام","ক্ৰেতাৰ নাম"],
+lbl_rmobile:["Mobile (optional)","मोबाईल (ऐच्छिक)","मोबाइल (वैकल्पिक)","মোবাইল (ঐচ্ছিক)","મોબાઇલ (વૈકલ્પિક)","ಮೊಬೈಲ್ (ಐಚ್ಛಿಕ)","മൊബൈൽ (ഓപ്ഷണൽ)","ମୋବାଇଲ୍ (ଇଚ୍ଛାଧୀନ)","ਮੋਬਾਈਲ (ਵਿਕਲਪਿਕ)","மொபைல் (விருப்பம்)","మొబైల్ (ఐచ్ఛికం)","موبائل (اختیاری)","মোবাইল (ঐচ্ছিক)"],
+r_h4:["Recent sales","अलीकडील विक्री","हाल की बिक्री","সাম্প্রতিক বিক্রি","તાજેતરનું વેચાણ","ಇತ್ತೀಚಿನ ಮಾರಾಟ","സമീപകാല വിൽപ്പന","ସାମ୍ପ୍ରତିକ ବିକ୍ରି","ਹਾਲੀਆ ਵਿਕਰੀ","சமீபத்திய விற்பனை","ఇటీవలి అమ్మకాలు","حالیہ فروخت","শেহতীয়া বিক্ৰী"],
+e_sales:["No sales logged.","विक्री नोंदवलेली नाही.","कोई बिक्री दर्ज नहीं।"],
+r_h5:["Recall alerts","परत मागवण्याच्या सूचना","रिकॉल अलर्ट","প্রত্যাহার সতর্কতা","રિકોલ ચેતવણીઓ","ಮರುಪಡೆಯುವ ಎಚ್ಚರಿಕೆಗಳು","റീകോൾ അറിയിപ്പുകൾ","ରିକଲ୍ ସୂଚନା","ਰੀਕਾਲ ਚੇਤਾਵਨੀਆਂ","திரும்பப்பெறும் எச்சரிக்கைகள்","రీకాల్ హెచ్చరికలు","ریکال الرٹس","ৰিকল সতৰ্কবাণী"],
+e_rec:["No active recalls.","सध्या कोणतेही परत मागवणे नाही.","कोई सक्रिय रिकॉल नहीं।"],
+r_h6:["Expiry alerts","मुदत संपण्याच्या सूचना","समाप्ति अलर्ट","মেয়াদ শেষের সতর্কতা","મુદત પૂરી થવાની ચેતવણી","ಅವಧಿ ಮುಗಿಯುವ ಎಚ್ಚರಿಕೆ","കാലാവധി അറിയിപ്പുകൾ","ମିଆଦ ସୂଚନା","ਮਿਆਦ ਚੇਤਾਵਨੀਆਂ","காலாவதி எச்சரிக்கைகள்","గడువు హెచ్చరికలు","میعاد الرٹس","ম্যাদ সতৰ্কবাণী"],
+e_exp:["No batches near expiry.","मुदत जवळ आलेले बॅच नाहीत.","अवधि के करीब कोई बैच नहीं।"],
+r_h7:["Complaints about your shop","तुमच्या दुकानाविरुद्ध तक्रारी","आपकी दुकान के बारे में शिकायतें","আপনার দোকান সম্পর্কে অভিযোগ","તમારી દુકાન વિશે ફરિયાદો","ನಿಮ್ಮ ಅಂಗಡಿ ಬಗ್ಗೆ ದೂರುಗಳು","നിങ്ങളുടെ കടയെക്കുറിച്ചുള്ള പരാതികൾ","ଆପଣଙ୍କ ଦୋକାନ ବିଷୟରେ ଅଭିଯୋଗ","ਤੁਹਾਡੀ ਦੁਕਾਨ ਬਾਰੇ ਸ਼ਿਕਾਇਤਾਂ","உங்கள் கடை பற்றிய புகார்கள்","మీ దుకాణం గురించి ఫిర్యాదులు","آپ کی دکان کے بارے میں شکایات","আপোনাৰ দোকানৰ বিষয়ে অভিযোগ"],
+e_comp:["No complaints.","तक्रारी नाहीत.","कोई शिकायत नहीं।"],
+rv_nf_s:["Do not accept this stock.","हा माल स्वीकारू नका.","यह माल स्वीकार न करें।"],
+rv_nosell:["Do not sell this batch","हा बॅच विकू नका","यह बैच न बेचें","এই ব্যাচ বিক্রি করবেন না","આ બેચ વેચશો નહીં","ಈ ಬ್ಯಾಚ್ ಮಾರಬೇಡಿ","ഈ ബാച്ച് വിൽക്കരുത്","ଏହି ବ୍ୟାଚ୍ ବିକ୍ରି କରନ୍ତୁ ନାହିଁ","ਇਹ ਬੈਚ ਨਾ ਵੇਚੋ","இந்த தொகுதியை விற்க வேண்டாம்","ఈ బ్యాచ్‌ను అమ్మవద్దు","یہ بیچ نہ بیچیں","এই বেচ নিবিকিব"],
+rw_rec:["Recalled by the district office","जिल्हा कार्यालयाने परत मागवला","जिला कार्यालय द्वारा वापस मंगवाया गया"],
+rw_black:["Blacklisted","काळ्या यादीत","काली सूची में"],
+rw_exp:["Certification expired {date}","प्रमाणपत्राची मुदत {date} रोजी संपली","प्रमाणपत्र की अवधि {date} को समाप्त"],
+rv_pend:["Pending certification","प्रमाणीकरण प्रलंबित","प्रमाणन लंबित","অনুমোদন বাকি","પ્રમાણન બાકી","ಪ್ರಮಾಣೀಕರಣ ಬಾಕಿ","സർട്ടിഫിക്കേഷൻ തീർപ്പാക്കിയിട്ടില്ല","ପ୍ରମାଣନ ବାକି","ਪ੍ਰਮਾਣਨ ਬਕਾਇਆ","சான்றளிப்பு நிலுவை","ధృవీకరణ పెండింగ్","تصدیق زیر التوا","প্ৰমাণন বাকী"],
+rv_pend_s:["Batch {id} is not yet certified. Do not sell.","बॅच {id} अजून प्रमाणित नाही. विकू नका.","बैच {id} अभी प्रमाणित नहीं है। न बेचें।"],
+rv_ok:["Certified — added to inventory","प्रमाणित — साठ्यात जोडले","प्रमाणित — स्टॉक में जोड़ा गया","প্রত্যয়িত — মজুতে যোগ হয়েছে","પ્રમાણિત — સ્ટોકમાં ઉમેર્યું","ಪ್ರಮಾಣಿತ — ದಾಸ್ತಾನಿಗೆ ಸೇರಿಸಲಾಗಿದೆ","സാക്ഷ്യപ്പെടുത്തി — സ്റ്റോക്കിൽ ചേർത്തു","ପ୍ରମାଣିତ — ମହଜୁଦରେ ଯୋଡ଼ାଗଲା","ਪ੍ਰਮਾਣਿਤ — ਸਟਾਕ ਵਿੱਚ ਜੋੜਿਆ ਗਿਆ","சான்றளிக்கப்பட்டது — இருப்பில் சேர்க்கப்பட்டது","ధృవీకరించబడింది — నిల్వకు చేర్చబడింది","تصدیق شدہ — اسٹاک میں شامل","প্ৰমাণিত — মজুতত যোগ কৰা হ'ল"],
+rv_ok_s:["{n} bags of {v} added.","{v} च्या {n} पिशव्या जोडल्या.","{v} की {n} थैलियाँ जोड़ी गईं।"],
+rs_logged:["Sale logged","विक्री नोंदवली","बिक्री दर्ज हुई","বিক্রি নথিভুক্ত","વેચાણ નોંધાયું","ಮಾರಾಟ ದಾಖಲಾಯಿತು","വിൽപ്പന രേഖപ്പെടുത്തി","ବିକ୍ରି ଦାଖଲ ହେଲା","ਵਿਕਰੀ ਦਰਜ ਹੋਈ","விற்பனை பதிவானது","అమ్మకం నమోదైంది","فروخت درج ہو گئی","বিক্ৰী লিপিবদ্ধ হ'ল"],
+rs_logged_s:["{q} bag(s) of {b} to {buyer}.","{buyer} ला {b} च्या {q} पिशव्या.","{buyer} को {b} की {q} थैलियाँ।"],
+s_exp:["Expired","मुदत संपली","अवधि समाप्त","মেয়াদোত্তীর্ণ","મુદત પૂરી","ಅವಧಿ ಮುಗಿದಿದೆ","കാലാവധി കഴിഞ്ഞു","ମିଆଦ ସରିଲା","ਮਿਆਦ ਖ਼ਤਮ","காலாவதி","గడువు ముగిసింది","میعاد ختم","ম্যাদ শেষ"],
+s_near:["Near expiry","मुदत जवळ","अवधि निकट","মেয়াদ প্রায় শেষ","મુદત નજીક","ಅವಧಿ ಹತ್ತಿರ","കാലാവധി അടുത്തു","ମିଆଦ ପାଖରେ","ਮਿਆਦ ਨੇੜੇ","காலாவதி நெருங்குகிறது","గడువు దగ్గరలో","میعاد قریب","ম্যাদ ওচৰ"],
+s_ready:["Ready to sell","विक्रीस तयार","बिक्री के लिए तैयार","বিক্রির জন্য প্রস্তুত","વેચાણ માટે તૈયાર","ಮಾರಾಟಕ್ಕೆ ಸಿದ್ಧ","വിൽക്കാൻ തയ്യാർ","ବିକ୍ରି ପାଇଁ ପ୍ରସ୍ତୁତ","ਵੇਚਣ ਲਈ ਤਿਆਰ","விற்பனைக்கு தயார்","అమ్మకానికి సిద్ధం","فروخت کے لیے تیار","বিক্ৰীৰ বাবে সাজু"],
+c_open:["Open","खुले","खुला","খোলা","ખુલ્લું","ತೆರೆದಿದೆ","തുറന്നത്","ଖୋଲା","ਖੁੱਲ੍ਹਾ","திறந்தது","తెరిచి ఉంది","کھلا","মুকলি"],
+c_res:["Resolved","निकाली","सुलझा","নিষ্পত্তি","ઉકેલાયું","ಪರಿಹರಿಸಲಾಗಿದೆ","പരിഹരിച്ചു","ସମାଧାନ","ਹੱਲ ਹੋਇਆ","தீர்க்கப்பட்டது","పరిష్కరించబడింది","حل ہو گیا","সমাধান হ'ল"]
+});
+var GN={"Ahilyanagar": ["अहिल्यानगर (पूर्वीचे अहमदनगर)", "अहिल्यानगर (पूर्व में अहमदनगर)"], "Beed": ["बीड"], "Solapur": ["सोलापूर", "सोलापुर"], "Latur": ["लातूर"], "Yavatmal": ["यवतमाळ", "यवतमाल"], "Jalna": ["जालना"], "Akole": ["अकोले"], "Jamkhed": ["जामखेड"], "Karjat": ["कर्जत"], "Kopargaon": ["कोपरगाव"], "Nagar": ["नगर"], "Nevasa": ["नेवासा"], "Parner": ["पारनेर"], "Pathardi": ["पाथर्डी"], "Rahata": ["राहाता"], "Rahuri": ["राहुरी"], "Sangamner": ["संगमनेर"], "Shevgaon": ["शेवगाव"], "Shrigonda": ["श्रीगोंदा"], "Shrirampur": ["श्रीरामपूर"], "Ambajogai": ["अंबाजोगाई"], "Ashti": ["आष्टी"], "Dharur": ["धारूर"], "Georai": ["गेवराई"], "Kaij": ["केज"], "Majalgaon": ["माजलगाव"], "Parli": ["परळी"], "Patoda": ["पाटोदा"], "Shirur (Kasar)": ["शिरूर (कासार)"], "Wadwani": ["वडवणी"], "Akkalkot": ["अक्कलकोट"], "Barshi": ["बार्शी"], "Karmala": ["करमाळा"], "Madha": ["माढा"], "Malshiras": ["माळशिरस"], "Mangalvedhe": ["मंगळवेढा"], "Mohol": ["मोहोळ"], "Pandharpur": ["पंढरपूर"], "Sangola": ["सांगोला"], "Solapur North": ["उत्तर सोलापूर"], "Solapur South": ["दक्षिण सोलापूर"], "Ahmadpur": ["अहमदपूर"], "Ausa": ["औसा"], "Chakur": ["चाकूर"], "Deoni": ["देवणी"], "Jalkot": ["जळकोट"], "Nilanga": ["निलंगा"], "Renapur": ["रेणापूर"], "Shirur Anantpal": ["शिरूर अनंतपाळ"], "Udgir": ["उदगीर"], "Arni": ["आर्णी"], "Babhulgaon": ["बाभुळगाव"], "Darwha": ["दारव्हा"], "Digras": ["दिग्रस"], "Ghatanji": ["घाटंजी"], "Kalamb": ["कळंब"], "Kelapur (Pandharkawada)": ["केळापूर (पांढरकवडा)"], "Mahagaon": ["महागाव"], "Maregaon": ["मारेगाव"], "Ner": ["नेर"], "Pusad": ["पुसद"], "Ralegaon": ["राळेगाव"], "Umarkhed": ["उमरखेड"], "Wani": ["वणी"], "Zari Jamani": ["झरी जामणी"], "Ambad": ["अंबड"], "Badnapur": ["बदनापूर"], "Bhokardan": ["भोकरदन"], "Ghansawangi": ["घनसावंगी"], "Jafrabad": ["जाफराबाद"], "Mantha": ["मंठा"], "Partur": ["परतूर"]};
+var lang=localStorage.getItem("st-lang");if(L.indexOf(lang)<0)lang="en";
+function idx(){return L.indexOf(lang)}
+window.__t=function(k,v){var a=D[k];if(!a)return k;var s=a[idx()];if(s==null||s==="")s=a[0];return s.replace(/\{(\w+)\}/g,function(m,n){return v&&v[n]!=null?v[n]:m})};
+window.__gn=function(n){var a=GN[n];if(a&&lang==="mr")return a[0];if(a&&lang==="hi")return a[1]||a[0];var g=(window.__GEO||[]).filter(function(x){return x.name===n})[0];return g&&g.label?g.label:n};
+window.__loc=function(){return lang==="en"?"en-IN":lang+"-IN-u-nu-latn"};
+window.__ct=function(s){for(var i=1;i<=5;i++){if(D["ct"+i][0]===s)return window.__t("ct"+i)}return s};
+function q(s){return document.querySelector(s)}function qa(s){return document.querySelectorAll(s)}
+function T(el,k,pre){if(el)el.textContent=(pre||"")+window.__t(k)}
+function apply(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ur"?"rtl":"ltr";
+ T(q(".appname"),"r_app");T(q(".role"),"role_r","🏪 ");
+ var nav={scan:["🔍","nav_scan"],inventory:["📦","nav_inv"],sales:["🧾","nav_sales"],alerts:["🔔","nav_alerts"],complaints:["⚠️","nav_comp"]};
+ Array.prototype.forEach.call(qa(".sidebar button"),function(b){var n=nav[b.dataset.view];if(n)T(b,n[1],n[0]+" ")});
+ var H=qa(".card h2");["r_h1","r_h2","r_h3","r_h4","r_h5","r_h6","r_h7"].forEach(function(k,i){T(H[i],k)});
+ var P=qa(".card .desc");if(P[0])P[0].textContent=window.__t("r_d1");if(P[1])P[1].textContent=window.__t("r_d2");
+ var sl=q(".card label:not([for])");T(sl,"shop");
+ [["r-district","lbl_district"],["r-taluka","lbl_taluka"],["r-scan","lbl_batch"],["r-bags","lbl_bags"],["r-sale-batch","lbl_batch"],["r-sale-qty","lbl_qty"],["r-sale-buyer","lbl_buyer"],["r-sale-village","th_village"],["r-sale-mobile","lbl_rmobile"]].forEach(function(p){T(q("label[for="+p[0]+"]"),p[1])});
+ T(q("#r-verify"),"btn_rverify");T(q("#r-sale-submit"),"r_h3");
+ [["r-inv-empty","e_inv"],["r-sales-empty","e_sales"],["r-alerts-empty","e_rec"],["r-expiry-empty","e_exp"],["r-complaints-empty","e_comp"]].forEach(function(p){T(document.getElementById(p[0]),p[1])});
+ var TH={"r-inv":["th_batch","th_variety","th_bags","f_valid","th_status"],"r-sales":["th_batch","th_buyer","th_village","th_qty","th_date"],"r-alerts":["th_batch","th_reason","th_date"],"r-expiry":["th_batch","th_variety","f_valid","th_days"],"r-complaints":["th_case","th_batch","th_issue","th_status"]};
+ Object.keys(TH).forEach(function(id){var h=qa("#"+id+" thead th");TH[id].forEach(function(k,i){T(h[i],k)})});
+ if(window.__refillGeo)window.__refillGeo();
+ if(window.__render)window.__render();
+}
+document.addEventListener("DOMContentLoaded",function(){
+ var sel=q("#r-lang");if(sel){L.forEach(function(c){var o=document.createElement("option");o.value=c;o.textContent=NAME[c];sel.appendChild(o)});sel.value=lang;
+  sel.addEventListener("change",function(){lang=sel.value;try{localStorage.setItem("st-lang",lang)}catch(e){}["r-result","r-sale-result"].forEach(function(i){var e=document.getElementById(i);if(e)e.innerHTML=""});apply()})}
+ apply()});
+})();
+</script>
+</head>
+<body>
+
+<div class="appbar">
+  <div class="logo">SeedTrust</div>
+  <div class="appname">Retailer Desktop</div>
+  <div class="spacer"></div>
+  <select id="r-lang" aria-label="Language" style="font-size:12px;padding:4px 6px;border-radius:6px;margin-right:8px"></select><span class="code">USSD *#1983#</span>
+  
+  <span class="role">🏪 RETAILER</span>
+</div>
+
+<div class="wrap">
+  <div class="layout">
+    <aside class="sidebar">
+      <button class="active" data-view="scan">🔍 Scan Incoming</button>
+      <button data-view="inventory">📦 Inventory</button>
+      <button data-view="sales">🧾 Sales Ledger</button>
+      <button data-view="alerts">🔔 Alerts</button>
+      <button data-view="complaints">⚠️ Complaints</button>
+    </aside>
+    <main>
+      <div class="card"><div style="display:flex;gap:12px;flex-wrap:wrap"><div style="flex:1;min-width:150px"><label>Shop</label><div class="mono" style="padding:8px 0">Sample Agro Centre</div></div><div style="flex:1;min-width:150px"><label for="r-district">District</label><select id="r-district"></select></div><div style="flex:1;min-width:150px"><label for="r-taluka">Taluka</label><select id="r-taluka"></select></div></div></div>
+      <section class="view" data-view="scan">
+        <div class="card">
+          <h2>Verify incoming stock</h2>
+          <p class="desc">Enter the batch number on the bag. Checks certification, expiry, recall and counterfeit flags.</p>
+          <label for="r-scan">Batch number</label>
+          <input type="text" id="r-scan" placeholder="e.g. CTN-0001" autocomplete="off">
+          <div class="row" style="margin-top:10px;"><div><label for="r-bags">Bags received</label><input type="number" id="r-bags" value="50" min="1"></div></div>
+          <button class="btn btn-primary" id="r-verify">Verify &amp; add to inventory</button>
+          <div id="r-result"></div>
+        </div>
+      </section>
+      <section class="view" data-view="inventory" style="display:none">
+        <div class="card"><h2>Your inventory</h2><p class="desc">Green = ready to sell. Yellow = near expiry. Red = do not sell.</p>
+          <table id="r-inv"><thead><tr><th>Batch</th><th>Variety</th><th>Bags</th><th>Valid until</th><th>Status</th></tr></thead><tbody></tbody></table>
+          <div class="empty" id="r-inv-empty">No inventory scanned yet.</div></div>
+      </section>
+      <section class="view" data-view="sales" style="display:none">
+        <div class="card">
+          <h2>Log a sale</h2>
+          <div class="row"><div><label for="r-sale-batch">Batch</label><input type="text" id="r-sale-batch" placeholder="CTN-0001"></div>
+          <div><label for="r-sale-qty">Qty (bags)</label><input type="number" id="r-sale-qty" value="1" min="1"></div></div>
+          <div class="row"><div><label for="r-sale-buyer">Buyer name</label><input type="text" id="r-sale-buyer"></div>
+          <div><label for="r-sale-village">Village</label><input type="text" id="r-sale-village"></div>
+          <div><label for="r-sale-mobile">Mobile (optional)</label><input type="text" id="r-sale-mobile"></div></div>
+          <button class="btn btn-primary" id="r-sale-submit">Log sale</button>
+          <div id="r-sale-result"></div>
+        </div>
+        <div class="card"><h2>Recent sales</h2>
+          <table id="r-sales"><thead><tr><th>Batch</th><th>Buyer</th><th>Village</th><th>Qty</th><th>Date</th></tr></thead><tbody></tbody></table>
+          <div class="empty" id="r-sales-empty">No sales logged.</div></div>
+      </section>
+      <section class="view" data-view="alerts" style="display:none">
+        <div class="card"><h2>Recall alerts</h2>
+          <table id="r-alerts"><thead><tr><th>Batch</th><th>Reason</th><th>Date</th></tr></thead><tbody></tbody></table>
+          <div class="empty" id="r-alerts-empty">No active recalls.</div></div>
+        <div class="card"><h2>Expiry alerts</h2>
+          <table id="r-expiry"><thead><tr><th>Batch</th><th>Variety</th><th>Valid until</th><th>Days left</th></tr></thead><tbody></tbody></table>
+          <div class="empty" id="r-expiry-empty">No batches near expiry.</div></div>
+      </section>
+      <section class="view" data-view="complaints" style="display:none">
+        <div class="card"><h2>Complaints about your shop</h2>
+          <table id="r-complaints"><thead><tr><th>Case</th><th>Batch</th><th>Issue</th><th>Status</th></tr></thead><tbody></tbody></table>
+          <div class="empty" id="r-complaints-empty">No complaints.</div></div>
+      </section>
+      <footer>SeedTrust Retailer Desktop · demo with sample data</footer>
+    </main>
+  </div>
+</div>
+
+<script>
+(function(){
+  const API = location.origin + '/api';
+  const SHOP = 'Sample Agro Centre';
+  let CFG = {district:'Jalna', taluka:'Jalna'}; try{ CFG = JSON.parse(localStorage.getItem('st-shop')) || CFG; }catch(e){}
+  let state = { batches:[], complaints:[], sales:[], inventory:[], blacklist:[], recalls:[] };
+  const $ = id => document.getElementById(id);
+  function fmt(d){ return new Date(d).toLocaleDateString((window.__loc?window.__loc():'en-IN'),{day:'2-digit',month:'short',year:'numeric'}); }
+  function daysLeft(d){ return Math.ceil((new Date(d) - new Date()) / 864e5); }
+  document.querySelectorAll('.sidebar button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.view').forEach(v=>v.style.display = v.dataset.view === btn.dataset.view ? '' : 'none');
+    });
+  });
+  function setSync(ok){}
+  async function refresh(){
+    try{ const r = await fetch(API + '/state'); state = await r.json(); setSync(true); render(); }
+    catch(e){ setSync(false); }
+  }
+  try{
+    const ws = new WebSocket((location.protocol==='https:'?'wss://':'ws://') + location.host + '/ws');
+    ws.onmessage = (e)=>{ const m = JSON.parse(e.data); if(m.type==='state'){ state = m.state; render(); } };
+    ws.onopen = ()=>setSync(true); ws.onclose = ()=>setSync(false);
+  }catch(e){}
+  setInterval(refresh, 5000); refresh();
+
+  $('r-verify').addEventListener('click', async ()=>{
+    const input = $('r-scan').value.trim().toUpperCase();
+    const bags = parseInt($('r-bags').value || '1', 10);
+    const out = $('r-result');
+    if(!input){ out.innerHTML=''; return; }
+    const b = state.batches.find(x=>x.id===input);
+    if(!b){ out.innerHTML = `<div class="verdict red"><div class="vdot">✕</div><div class="vtxt"><b>${__t('v_nf')}</b><span>${__t('rv_nf_s')}</span></div></div>`; return; }
+    const isRecalled = state.recalls.some(x=>x.batch===b.id);
+    const isBlacklisted = state.blacklist.some(x=>x.type==='batch' && x.id===b.id);
+    const expired = b.validUntil && new Date() > new Date(b.validUntil);
+    if(isRecalled || isBlacklisted || expired){
+      const why = [];
+      if(isRecalled) why.push(__t('rw_rec'));
+      if(isBlacklisted) why.push(__t('rw_black'));
+      if(expired) why.push(__t('rw_exp',{date:fmt(b.validUntil)}));
+      out.innerHTML = `<div class="verdict red"><div class="vdot">✕</div><div class="vtxt"><b>${__t('rv_nosell')}</b><span>${why.join(' · ')}</span></div></div>`;
+      return;
+    }
+    if(b.status !== 'certified'){
+      out.innerHTML = `<div class="verdict yellow"><div class="vdot">!</div><div class="vtxt"><b>${__t('rv_pend')}</b><span>${__t('rv_pend_s',{id:b.id})}</span></div></div>`;
+      return;
+    }
+    try{ await fetch(API+'/inventory', { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ batch:b.id, variety:b.variety, bags, validUntil:b.validUntil }) }); }catch(e){}
+    out.innerHTML = `<div class="verdict green"><div class="vdot">✓</div><div class="vtxt"><b>${__t('rv_ok')}</b><span>${__t('rv_ok_s',{n:bags,v:b.variety})}</span></div></div>`;
+    $('r-scan').value = '';
+  });
+
+  $('r-sale-submit').addEventListener('click', async ()=>{
+    const batch = $('r-sale-batch').value.trim().toUpperCase();
+    const qty = parseInt($('r-sale-qty').value || '1', 10);
+    const buyer = $('r-sale-buyer').value.trim() || 'Unnamed buyer';
+    const village = $('r-sale-village').value.trim();
+    const mobile = $('r-sale-mobile').value.trim();
+    if(!batch){ alert(__t('enter_batch')); return; }
+    try{
+      await fetch(API+'/sale', { method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ batch, qty, buyer, village, mobile, shop:SHOP, district:(window.__shopCfg||CFG).district, taluka:(window.__shopCfg||CFG).taluka }) });
+      $('r-sale-result').innerHTML = `<div class="notice" style="margin-top:12px;background:var(--leaf-bg);border-color:#cfe0c8;color:var(--leaf);"><b>${__t('rs_logged')}</b>${__t('rs_logged_s',{q:qty,b:batch,buyer:buyer})}</div>`;
+      $('r-sale-batch').value=''; $('r-sale-buyer').value=''; $('r-sale-village').value=''; $('r-sale-mobile').value='';
+    }catch(e){ $('r-sale-result').innerHTML = `<div class="notice" style="margin-top:12px;background:var(--rust-bg);border-color:#edc9c3;color:var(--rust);"><b>Offline</b>Could not reach the server.</div>`; }
+  });
+
+  function render(){
+    const inv = state.inventory || [];
+    const it = document.querySelector('#r-inv tbody'); it.innerHTML = '';
+    $('r-inv-empty').style.display = inv.length ? 'none' : '';
+    inv.forEach(i=>{
+      const dLeft = daysLeft(i.validUntil);
+      const cls = dLeft <= 0 ? 'red' : dLeft <= 30 ? 'yellow' : 'green';
+      const label = dLeft <= 0 ? __t('s_exp') : dLeft <= 30 ? __t('s_near') : __t('s_ready');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td class="mono">${i.batch}</td><td>${i.variety}</td><td>${i.bags}</td><td>${fmt(i.validUntil)}</td><td><span class="pill pill-${cls}">${label}</span></td>`;
+      it.appendChild(tr);
+    });
+    const st = document.querySelector('#r-sales tbody'); st.innerHTML = '';
+    $('r-sales-empty').style.display = state.sales.length ? 'none' : '';
+    state.sales.slice().reverse().forEach(s=>{
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td class="mono">${s.batch}</td><td>${s.buyer}</td><td>${s.village||'—'}</td><td>${s.qty}</td><td>${fmt(s.at)}</td>`;
+      st.appendChild(tr);
+    });
+    const rt = document.querySelector('#r-alerts tbody'); rt.innerHTML = '';
+    $('r-alerts-empty').style.display = state.recalls.length ? 'none' : '';
+    state.recalls.forEach(r=>{
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td class="mono">${r.batch}</td><td>${r.reason}</td><td>${fmt(r.at)}</td>`;
+      rt.appendChild(tr);
+    });
+    const et = document.querySelector('#r-expiry tbody'); et.innerHTML = '';
+    const near = inv.filter(i=>{ const d = daysLeft(i.validUntil); return d > 0 && d <= 30; });
+    $('r-expiry-empty').style.display = near.length ? 'none' : '';
+    near.forEach(i=>{
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td class="mono">${i.batch}</td><td>${i.variety}</td><td>${fmt(i.validUntil)}</td><td>${daysLeft(i.validUntil)}</td>`;
+      et.appendChild(tr);
+    });
+    const ct = document.querySelector('#r-complaints tbody'); ct.innerHTML = '';
+    const myComp = state.complaints.filter(c=> c.shop === SHOP || !c.shop);
+    $('r-complaints-empty').style.display = myComp.length ? 'none' : '';
+    myComp.forEach(c=>{
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td class="mono">${c.caseNo||'—'}</td><td class="mono">${c.serial}</td><td>${__ct(c.type)}</td><td><span class="pill pill-${c.status==='Resolved'?'green':'yellow'}">${c.status==='Resolved'?__t('c_res'):(c.status&&c.status!=='Open'?c.status:__t('c_open'))}</span></td>`;
+      ct.appendChild(tr);
+    });
+  }
+  window.__render = render; render();
+})();
+</script>
+<script>(function(){var G=window.__GEO,d=document.getElementById('r-district'),t=document.getElementById('r-taluka');
+var cfg={district:'Jalna',taluka:'Jalna'};try{cfg=JSON.parse(localStorage.getItem('st-shop'))||cfg}catch(e){}
+function nm(x){return window.__gn?window.__gn(x):x}
+function fillD(){var v=d.value||cfg.district;d.innerHTML=G.map(function(x){return '<option value="'+x.name+'">'+nm(x.name)+'</option>'}).join('');d.value=v}
+function fillT(sel){var v=sel||t.value,g=G.filter(function(x){return x.name===d.value})[0];t.innerHTML=g.talukas.map(function(x){return '<option value="'+x+'">'+nm(x)+'</option>'}).join('');if(v&&g.talukas.indexOf(v)>=0)t.value=v}
+function save(){try{localStorage.setItem('st-shop',JSON.stringify({district:d.value,taluka:t.value}))}catch(e){}window.__shopCfg={district:d.value,taluka:t.value}}
+fillD();fillT(cfg.taluka);window.__shopCfg={district:d.value,taluka:t.value};
+d.addEventListener('change',function(){t.value='';fillT();save()});t.addEventListener('change',save);
+window.__refillGeo=function(){fillD();fillT()}})();</script>
+</body>
+</html>

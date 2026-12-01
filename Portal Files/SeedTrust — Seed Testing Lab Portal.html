@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>SeedTrust — Seed Testing Lab</title>
+<script>
+(function(){
+const D=n=>new Date(Date.now()+n*864e5).toISOString();
+const MFR='Sample Seeds Pvt. Ltd.',LIC='DEMO-LIC-0001',MFR2='Sample Seeds Co. (B)',LIC2='DEMO-LIC-0002',SHOP='Sample Agro Centre';
+const gen=[{d:'Day 1–5',t:'Keep soil moist but not flooded; do not add fertilizer yet.'},{d:'Day 5–7',t:'Check emergence. Gaps found now can still be re-sown.'},{d:'Day 7–14',t:'Watch for damping-off and pests; ask your local extension officer early.'},{d:'Day 14–30',t:'Start fertilizer only as your local officer advises.'}];
+const crop=(label,season,f,p,r,base,win)=>({label,season,imscsFloor:f,policyFloor:p,recommendedFloor:r,minPurity:98,idealMoisture:[8,12],optimalTempC:[20,30],sowingWindow:win,seedsPerAcreBase:base,oxygen:'Loose, well-drained soil — waterlogged soil starves the seed of oxygen.',light:'Not needed to germinate; seedlings need sun once they emerge.',firstDays:gen});
+const CROPS={version:'demo-1',crops:{cotton:crop('BT Cotton','Kharif',65,75,80,0.9,'June–July'),wheat:crop('Wheat','Rabi',85,90,92,40,'November'),paddy:crop('Paddy (Rice)','Kharif',80,85,90,20,'June–July'),soybean:crop('Soybean','Kharif',70,80,85,30,'June–July')}};
+const GEO=[
+{name:'Ahilyanagar',label:'Ahilyanagar (formerly Ahmednagar)',talukas:['Akole','Jamkhed','Karjat','Kopargaon','Nagar','Nevasa','Parner','Pathardi','Rahata','Rahuri','Sangamner','Shevgaon','Shrigonda','Shrirampur']},
+{name:'Beed',talukas:['Ambajogai','Ashti','Beed','Dharur','Georai','Kaij','Majalgaon','Parli','Patoda','Shirur (Kasar)','Wadwani']},
+{name:'Solapur',talukas:['Akkalkot','Barshi','Karmala','Madha','Malshiras','Mangalvedhe','Mohol','Pandharpur','Sangola','Solapur North','Solapur South']},
+{name:'Latur',talukas:['Ahmadpur','Ausa','Chakur','Deoni','Jalkot','Latur','Nilanga','Renapur','Shirur Anantpal','Udgir']},
+{name:'Yavatmal',talukas:['Arni','Babhulgaon','Darwha','Digras','Ghatanji','Kalamb','Kelapur (Pandharkawada)','Mahagaon','Maregaon','Ner','Pusad','Ralegaon','Umarkhed','Wani','Yavatmal','Zari Jamani']},
+{name:'Jalna',talukas:['Ambad','Badnapur','Bhokardan','Ghansawangi','Jafrabad','Jalna','Mantha','Partur']}];
+const SG='State government & public sector laboratories';
+const LABS=[
+{id:'mahabeej-jalna',group:SG,type:'state',name:'MAHABEEJ Quality Control Laboratory (Jalna Zone)',loc:'Jalna, Maharashtra',acc:'NABL-accredited',role:'Established in 2020. Primary processing centre for Jalna and Beed districts.'},
+{id:'mahabeej-parbhani',group:SG,type:'state',name:'MAHABEEJ Seed Testing Laboratory (Parbhani Hub)',loc:'Masoom Colony, Parbhani, Maharashtra',acc:'—',role:'Zonal coordinator for cross-district validation for Latur and adjacent eastern talukas.'},
+{id:'state-nagpur',group:SG,type:'state',name:'State Seed Testing Laboratory (Nagpur Zone)',loc:'Nagpur, Maharashtra',acc:'NABL-accredited',role:'Operating since 1964. Processes regulatory cotton and soybean samples from Yavatmal district.'},
+{id:'pdkv-akola',group:SG,type:'state',name:'Dr. PDKV State Seed Technology Research & Testing Unit (Akola Hub)',loc:'Akola, Maharashtra',acc:'—',role:'Works with the State Government on agency trials. Seed physiology and genetic purity testing for western Vidarbha, including Yavatmal.'},
+{id:'megha-ahilyanagar',group:'Commercial laboratories — Ahilyanagar district',type:'commercial',name:'Megha Analytical and Research Lab',loc:'Ahilyanagar',acc:'—',role:'Commercial agricultural testing and seed value analysis.'},
+{id:'zeal-ahilyanagar',group:'Commercial laboratories — Ahilyanagar district',type:'commercial',name:'Zeal Biologicals',loc:'L&T Colony, MIDC, Ahilyanagar',acc:'—',role:'Biological and purity analysis of local seed crops.'},
+{id:'hightech-latur',group:'Commercial laboratories — Latur district',type:'commercial',name:'High Tech Lab (Latur Central)',loc:'Latur',acc:'—',role:'Testing for local seed production companies and farmer seed lots.'},
+{id:'phule-latur',group:'Commercial laboratories — Latur district',type:'commercial',name:'Mahatma Phule Seeds Research and Development Hub',loc:'Latur',acc:'—',role:'Public-private research wing assisting local pulse and grain seed analysis.'},
+{id:'shlok-jalna',group:'Commercial laboratories — Jalna district',type:'commercial',name:'Shlok Food & Seed Testing Laboratory',loc:'Chhatrapati Sambhajinagar, Maharashtra',acc:'—',role:'Genetic and physical purity grading for regional distributors.'},
+{id:'ullmann-jalna',group:'Commercial laboratories — Jalna district',type:'commercial',name:'Ullmann Laboratories Pvt. Ltd.',loc:'Gangapur Jahagir, Kubhephal, Maharashtra',acc:'—',role:'—'}];
+const labName=id=>{const l=LABS.find(x=>x.id===id);return l?l.name:'—'};
+const mk=(id,c,v,st,x)=>Object.assign({id,crop:c,variety:v,manufacturer:MFR,mfrLicence:LIC,status:st,qty:2000,vigor:'High',weight:160,lab:'mahabeej-jalna',testDate:D(-30),sampleSize:400,method:'ISTA',mfgDate:D(-45),createdAt:D(-40)},x);
+const SEED={batches:[
+ mk('CTN-0001','cotton','Sample Cotton Hybrid A','certified',{germ:88,purity:98.4,moisture:9,validUntil:D(240)}),
+ mk('CTN-0002','cotton','Sample Cotton Hybrid B','pending',{lab:'mahabeej-parbhani',germ:86,purity:98.2,moisture:9,testDate:D(-3)}),
+ mk('CTN-0003','cotton','Sample Cotton Hybrid C','certified',{manufacturer:MFR2,mfrLicence:LIC2,lab:'megha-ahilyanagar',germ:70,purity:98.1,moisture:10,validUntil:D(200)}),
+ mk('CTN-0004','cotton','Sample Cotton Hybrid D','awaiting_lab',{lab:'state-nagpur',testDate:null}),
+ mk('CTN-0005','wheat','Sample Wheat Variety','certified',{lab:'zeal-ahilyanagar',germ:90,purity:99,moisture:10,validUntil:D(220)}),
+ mk('CTN-0006','cotton','Sample Cotton Hybrid E','certified',{manufacturer:MFR2,mfrLicence:LIC2,lab:'hightech-latur',germ:81,purity:98.3,moisture:9,validUntil:D(-10)}),
+ mk('CTN-0007','soybean','Sample Soybean Variety','awaiting_lab',{testDate:null})],
+ complaints:[{caseNo:'SC-1001',serial:'CTN-0001',shop:SHOP,type:'Checked genuine, but germination failed',district:'Jalna',taluka:'Jalna',status:'Open',at:D(-2)},{caseNo:'SC-1002',serial:'CTN-0099',type:'Batch number not found / tag looks counterfeit',district:'Yavatmal',taluka:'Wani',status:'Open',at:D(-1)},{caseNo:'SC-1003',serial:'CTN-0003',type:'Checked genuine, but germination failed',district:'Solapur',taluka:'Barshi',status:'Open',at:D(-1)}],
+ sales:[{batch:'CTN-0001',qty:2,buyer:'Ramesh Patil',village:'Sample village',mobile:'9876543210',shop:SHOP,district:'Jalna',taluka:'Jalna',at:D(-6)},{batch:'CTN-0001',qty:1,buyer:'Sunita More',village:'Sample village',mobile:'',shop:SHOP,district:'Jalna',taluka:'Jalna',at:D(-4)},{batch:'CTN-0006',qty:3,buyer:'Ganesh Rathod',village:'Sample village',mobile:'9822012345',shop:SHOP,district:'Jalna',taluka:'Jalna',at:D(-20)}],
+ inventory:[{batch:'CTN-0001',variety:'Sample Cotton Hybrid A',bags:50,validUntil:D(240)},{batch:'CTN-0005',variety:'Sample Wheat Variety',bags:30,validUntil:D(220)}],
+ blacklist:[],recalls:[{batch:'CTN-0006',reason:'Failed post-market germination test',at:D(-5)}],
+ checks:[{id:'CTN-0099',found:false,district:'Yavatmal',taluka:'Wani',at:D(-1)},{id:'CTN-0099',found:false,district:'Yavatmal',taluka:'Wani',at:D(-1)},{id:'CTN-0099',found:false,district:'Beed',taluka:'Georai',at:D(-1)},{id:'CTN-0001',found:true,district:'Jalna',taluka:'Bhokardan',at:D(-1)},{id:'CTN-0003',found:true,district:'Latur',taluka:'Udgir',at:D(-1)},{id:'CTN-0005',found:true,district:'Ahilyanagar',taluka:'Sangamner',at:D(-1)}],
+ audit:[],
+ farmers:[{mobile:'9876543210',name:'Ramesh Patil',village:'Sample village',district:'Jalna',taluka:'Bhokardan',landHectares:1.6,category:'Small',pmkisanLinked:true,pmfbyEnrolled:true,kccLinked:false},{mobile:'9822012345',name:'Ganesh Rathod',village:'Sample village',district:'Yavatmal',taluka:'Digras',landHectares:3.2,category:'Medium',pmkisanLinked:true,pmfbyEnrolled:false,kccLinked:true},{mobile:'9890011223',name:'Sunita More',village:'Sample village',district:'Beed',taluka:'Georai',landHectares:0.8,category:'Marginal',pmkisanLinked:false,pmfbyEnrolled:false,kccLinked:false}]};
+const KEY='seedtrust-demo-v2';
+const fresh=()=>{const s=JSON.parse(JSON.stringify(SEED));s.meta={seq:8,cases:1003,prev:'0000'};return s};
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.batches)S=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const SCHEMES=[
+ {name:'PM-KISAN',full:'Pradhan Mantri Kisan Samman Nidhi',criteria:'Landholding farmer family, enrolled and Aadhaar-seeded.',benefit:'₹6,000 a year in three instalments.',check:f=>!!f.pmkisanLinked},
+ {name:'PMFBY',full:'Pradhan Mantri Fasal Bima Yojana',criteria:'Crop insured for the season before the cut-off date.',benefit:'Claim for yield loss, including failed sowing.',check:f=>!!f.pmfbyEnrolled},
+ {name:'KCC',full:'Kisan Credit Card',criteria:'Farmer with a linked Kisan Credit Card account.',benefit:'Short-term crop credit at concessional interest.',check:f=>!!f.kccLinked},
+ {name:'Soil Health Card',full:'Soil Health Card Scheme',criteria:'Open to every farmer.',benefit:'Free soil test and fertilizer advice.',check:f=>true}];
+window.__SCHEMES=SCHEMES;window.__ws=new Set();window.__GEO=GEO;window.__LABS=LABS;window.__labName=labName;
+const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0')};
+function audit(actor,action,detail){const at=new Date().toISOString(),h=hash(S.meta.prev+actor+action+detail+at);S.audit.push({at,actor,action,detail,hash:h,prev:S.meta.prev});S.meta.prev=h}
+if(!S.audit.length){audit('Sample Seeds Pvt. Ltd.','Batch registered','CTN-0001');audit('MAHABEEJ Quality Control Laboratory (Jalna Zone)','Lab result','CTN-0001 germ 88%');audit('Certification Authority','Certified','CTN-0001');save()}
+const snap=()=>{const s=JSON.parse(JSON.stringify(S));s.schemes=SCHEMES;return s};
+const bcast=()=>{const m=JSON.stringify({type:'state',state:snap()});window.__ws.forEach(w=>w.onmessage&&w.onmessage({data:m}))};
+const find=id=>S.batches.find(b=>b.id===id);
+const U={};
+function ussd(b){const s=U[b.sessionId]||(U[b.sessionId]={step:0}),i=(b.input||'').trim();
+ if(s.step===0){s.step=1;return{text:'SeedTrust\n1. Check a batch\n2. Exit',end:false}}
+ if(s.step===1){if(i==='1'){s.step=2;return{text:'Enter batch number (digits only, e.g. 0001), then #',end:false}}return{text:'Thank you.',end:true}}
+ if(s.step===2){const id='CTN-'+i.replace(/\D/g,'').padStart(4,'0'),bt=find(id);
+  S.checks.push({id,found:!!(bt&&bt.status==='certified'),district:'',taluka:'',at:new Date().toISOString()});bcast();
+  if(!bt||bt.status!=='certified')return{text:'Batch '+id+' NOT FOUND. Do not buy this bag. Report it to the district seed officer.',end:true};
+  if(S.recalls.some(r=>r.batch===id)||new Date()>new Date(bt.validUntil))return{text:'Batch '+id+' is RECALLED or EXPIRED. Do not buy or plant it.',end:true};
+  s.b=bt;s.step=3;return{text:'Batch OK. Germ '+bt.germ+'% Purity '+bt.purity+'%. Your land?\n1. 1 acre\n2. 2 acres\n3. 5 acres\n4. 10 acres\n5. 20 acres',end:false}}
+ const ac=[1,2,5,10,20][parseInt(i,10)-1]||1,c=CROPS.crops[s.b.crop],pls=s.b.germ*s.b.purity/100,kg=c.seedsPerAcreBase*100/pls*ac;
+ return{text:'Sow '+kg.toFixed(1)+' kg of seed for '+ac+' acre(s). Valid till '+new Date(s.b.validUntil).toLocaleDateString('en-IN')+'. Check the bag seal.',end:true}}
+function route(p,m,b){
+ let x;
+ if(p==='/state')return{data:snap()};
+ if(p==='/crops')return{data:CROPS};
+ if(p==='/ussd')return{data:ussd(b)};
+ if(p==='/check'){S.checks.push({id:b.id,found:!!(find(b.id)&&find(b.id).status==='certified'),district:b.district,taluka:b.taluka,mobile:b.mobile,at:new Date().toISOString()});return{data:{ok:1}}}
+ if(p==='/complaint'){const c={caseNo:'SC-'+(++S.meta.cases),serial:b.serial,shop:b.shop,type:b.type,notes:b.notes,district:b.district,taluka:b.taluka,status:'Open',at:new Date().toISOString()};S.complaints.push(c);return{data:{caseNo:c.caseNo}}}
+ if(x=p.match(/^\/complaint\/(.+)\/status$/)){const c=S.complaints.find(c=>c.caseNo===x[1]);if(c){c.status=b.status;audit('Certification Authority','Complaint '+b.status,x[1])}return{data:{ok:1}}}
+ if(p==='/batch'){if(!CROPS.crops[b.crop])return{err:'Unknown crop'};if(!LABS.some(l=>l.id===b.lab))return{err:'Choose a testing laboratory'};const id='CTN-'+String(S.meta.seq++).padStart(4,'0');const nb={id,crop:b.crop,variety:b.variety,qty:b.qty,manufacturer:b.manufacturer,mfrLicence:b.mfrLicence,status:'awaiting_lab',lab:b.lab,mfgDate:new Date().toISOString(),createdAt:new Date().toISOString()};S.batches.push(nb);audit(b.manufacturer,'Batch registered',id);return{data:nb}}
+ if(p==='/lab/result'){const t=find(b.id);if(!t||t.status!=='awaiting_lab')return{err:'This batch is not waiting for lab results'};if(b.labId!==t.lab)return{err:'This sample is assigned to a different laboratory'};
+  if(![b.germ,b.purity,b.moisture].every(v=>typeof v==='number'&&v>=0&&v<=100))return{err:'Germination, purity and moisture must be between 0 and 100'};
+  Object.assign(t,{germ:b.germ,purity:b.purity,moisture:b.moisture,vigor:b.vigor,weight:b.weight,testDate:new Date().toISOString(),sampleSize:b.sampleSize,method:b.method,sampleCode:b.sampleCode,status:'pending'});audit(labName(t.lab),'Lab result',b.id+' germ '+b.germ+'% purity '+b.purity+'%');return{data:t}}
+ if(x=p.match(/^\/approve\/(.+)$/)){const t=find(x[1]);if(!t||t.status!=='pending')return{err:'Batch is not waiting for certification'};const c=CROPS.crops[t.crop];
+  if(t.germ<c.imscsFloor)return{err:'Germination '+t.germ+'% is below the '+c.imscsFloor+'% legal floor'};
+  if(t.purity<c.minPurity)return{err:'Purity '+t.purity+'% is below the '+c.minPurity+'% minimum'};
+  t.status='certified';t.validUntil=new Date(+new Date(t.testDate)+270*864e5).toISOString();audit('Certification Authority','Certified',t.id);return{data:t}}
+ if(x=p.match(/^\/reject\/(.+)$/)){const t=find(x[1]);if(t){t.status='rejected';t.rejectReason=b.reason;audit('Certification Authority','Rejected',t.id+' — '+b.reason)}return{data:{ok:1}}}
+ if(p==='/inventory'){S.inventory.push({batch:b.batch,variety:b.variety,bags:b.bags,validUntil:b.validUntil});return{data:{ok:1}}}
+ if(p==='/sale'){S.sales.push(Object.assign({},b,{at:new Date().toISOString()}));return{data:{ok:1}}}
+ if(p==='/blacklist'){S.blacklist.push({type:b.type,id:b.id,reason:b.reason,at:new Date().toISOString()});audit('Certification Authority','Blacklisted',b.type+' '+b.id);return{data:{ok:1}}}
+ if(p==='/recall'){S.recalls.push({batch:b.batch,reason:b.reason,at:new Date().toISOString()});audit('Certification Authority','Recall',b.batch+' — '+b.reason);return{data:{ok:1}}}
+ return{err:'Unknown route '+p}}
+window.__api=async(u,o)=>{o=o||{};const p=String(u).slice(String(u).indexOf('/api')+4).split('?')[0];
+ const r=route(p,o.method||'GET',o.body?JSON.parse(o.body):{});if((o.method||'GET')!=='GET'&&!r.err){save();bcast()}
+ return{ok:!r.err,status:r.err?400:200,json:async()=>r.err?{error:r.err}:r.data}};
+window.addEventListener('storage',e=>{if(e.key!==KEY)return;S=e.newValue?JSON.parse(e.newValue):fresh();bcast()});
+document.addEventListener('DOMContentLoaded',()=>{const b=document.createElement('button');b.textContent='Reset demo data';b.style.cssText='position:fixed;right:10px;bottom:10px;z-index:9;font-size:11px;padding:5px 9px;border-radius:6px;border:1px solid #bbb;background:#fff;color:#333;opacity:.85;cursor:pointer';b.onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()};document.body.appendChild(b)});
+})();
+
+window.fetch=function(u,o){return window.__api(u,o)};
+window.WebSocket=function(){var me=this;me.close=function(){};window.__ws.add(me);setTimeout(function(){me.onopen&&me.onopen()},0)};
+</script>
+<style>
+  :root{
+    --bg:#F4F7FA; --ink:#15202B; --ink-soft:#56657A; --paper:#FFF; --line:#D8E0EA;
+    --leaf:#2F6B3D; --leaf-bg:#E6F0E4; --rust:#A83226; --rust-bg:#F8E6E2;
+    --mustard:#A96C15; --mustard-bg:#F7EFDA; --mfr:#5B3E8A; --mfr-bg:#EEE8F6;
+    --font-display: Georgia, 'Noto Serif', serif;
+    --font-body: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --font-mono: 'Courier New', ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);-webkit-font-smoothing:antialiased;}
+  .appbar{background:var(--mfr);color:#fff;padding:10px 18px;display:flex;align-items:center;gap:14px;font-size:13px;}
+  .appbar .logo{font-family:var(--font-display);font-size:16px;font-weight:600;}
+  .appbar .appname{opacity:.85;}
+  .appbar .spacer{flex:1;}
+  .appbar .sync{font-size:11.5px;display:inline-flex;align-items:center;gap:6px;opacity:.9;}
+  .appbar .sync .dot{width:7px;height:7px;border-radius:50%;background:#b3a3cf;}
+  .appbar .sync.online .dot{background:#7fe089;}
+  .appbar .sync.offline .dot{background:#e07a7a;}
+  .appbar .code{font-family:var(--font-mono);font-size:11.5px;background:rgba(255,255,255,.14);padding:3px 9px;border-radius:100px;}
+  .appbar .role{background:rgba(255,255,255,.15);padding:3px 10px;border-radius:100px;font-size:11px;font-weight:600;}
+  .wrap{max-width:1100px;margin:0 auto;padding:22px 20px 60px;}
+  .layout{display:grid;grid-template-columns:220px 1fr;gap:18px;}
+  @media(max-width:760px){.layout{grid-template-columns:1fr;}}
+  .sidebar{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px;height:fit-content;position:sticky;top:18px;}
+  .sidebar button{display:block;width:100%;text-align:left;background:none;border:none;font-family:var(--font-body);font-size:13px;color:var(--ink-soft);padding:9px 12px;border-radius:7px;cursor:pointer;font-weight:600;}
+  .sidebar button:hover{background:var(--mfr-bg);color:var(--mfr);}
+  .sidebar button.active{background:var(--mfr);color:#fff;}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:14px;}
+  .card h2{font-family:var(--font-display);font-weight:600;font-size:17px;margin:0 0 4px;}
+  .card .desc{color:var(--ink-soft);font-size:12.5px;line-height:1.5;margin-bottom:14px;}
+  label{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);margin-bottom:4px;margin-top:12px;}
+  label:first-child{margin-top:0;}
+  input,select,textarea{width:100%;padding:8px 11px;border:1px solid var(--line);border-radius:6px;font-family:var(--font-body);font-size:13px;background:#FCFDFE;color:var(--ink);}
+  textarea{resize:vertical;min-height:60px;}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--mfr);outline-offset:1px;}
+  .row{display:flex;gap:12px;flex-wrap:wrap;}
+  .row > div{flex:1;min-width:150px;}
+  .btn{font-family:var(--font-body);font-weight:600;font-size:13px;padding:9px 16px;border-radius:6px;border:none;cursor:pointer;margin-top:14px;}
+  .btn-primary{background:var(--mfr);color:#fff;}
+  .btn-primary:hover{background:#47306D;}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px;}
+  th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);border-bottom:1px solid var(--line);padding:7px 9px;font-weight:600;}
+  td{padding:8px 9px;border-bottom:1px solid var(--line);}
+  tr:last-child td{border-bottom:none;}
+  .pill{display:inline-block;padding:2px 9px;border-radius:100px;font-size:10.5px;font-weight:600;}
+  .pill-pending{background:var(--mustard-bg);color:var(--mustard);}
+  .pill-certified{background:var(--leaf-bg);color:var(--leaf);}
+  .pill-rejected{background:var(--rust-bg);color:var(--rust);}
+  .mono{font-family:var(--font-mono);font-size:11.5px;}
+  .empty{color:var(--ink-soft);font-size:12.5px;padding:14px 0;text-align:center;}
+  .stat-row{display:flex;gap:12px;flex-wrap:wrap;}
+  .stat{flex:1;min-width:120px;background:#F7FAFD;border:1px solid var(--line);border-radius:8px;padding:12px 14px;}
+  .stat .num{font-family:var(--font-display);font-size:22px;font-weight:600;color:var(--mfr);}
+  .stat .lbl{font-size:11.5px;color:var(--ink-soft);margin-top:2px;}
+  .notice{background:var(--mfr-bg);border:1px solid #D8CBEA;border-radius:8px;padding:10px 13px;font-size:12px;color:var(--mfr);line-height:1.5;margin-bottom:12px;}
+  .notice b{display:block;font-size:11px;text-transform:uppercase;margin-bottom:3px;letter-spacing:.04em;}
+  .hint{font-size:11px;color:var(--ink-soft);margin-top:4px;font-style:italic;}
+  footer{margin-top:30px;font-size:11px;color:var(--ink-soft);text-align:center;line-height:1.6;}
+.pill-awaiting_lab{background:var(--mfr-bg);color:var(--mfr);}
+.autodate{padding:10px 12px;border:1px dashed #d9d2c3;border-radius:8px;background:#F6F3EA;font-size:13px;color:#5a574e;}
+.calc{margin:14px 0 4px;padding:12px 14px;border:1px dashed var(--line);border-radius:8px;font-size:13px;background:#FBFAFE;}
+.pill-certified{background:var(--leaf-bg);color:var(--leaf);}
+</style>
+</head>
+<body>
+<div class="appbar"><div class="logo">SeedTrust</div><div class="appname">Seed Testing Lab</div><div class="spacer"></div>
+<select id="l-whoami" aria-label="Signed in as laboratory" style="max-width:300px;font-size:12px;padding:4px 6px;border-radius:6px;border:0"></select><span class="role">🧪 LAB</span></div>
+<div class="wrap"><div class="layout">
+<aside class="sidebar">
+<button class="active" data-view="queue">📥 Sample queue</button>
+<button data-view="enter">📝 Enter results</button>
+<button data-view="log">📚 Results log</button>
+<button data-view="profile">🏛️ Lab profile</button></aside>
+<main>
+<section class="view" data-view="queue">
+<div class="card"><h2>Samples waiting for testing</h2><p class="desc">Manufacturers register a batch and pick this lab. You test a sealed sample and enter the results — manufacturers cannot enter quality values.</p>
+<div class="stat-row"><div class="stat"><div class="num" id="s-wait">0</div><div class="lbl">Waiting</div></div><div class="stat"><div class="num" id="s-done">0</div><div class="lbl">Tested by this lab</div></div><div class="stat"><div class="num" id="s-low">0</div><div class="lbl">Below legal floor</div></div></div>
+<table id="q-table"><thead><tr><th>Batch</th><th>Crop / variety</th><th>Manufacturer</th><th>Lot (bags)</th><th>Made on</th><th></th></tr></thead><tbody></tbody></table>
+<div class="empty" id="q-empty">No samples waiting. New batches appear here as manufacturers register them.</div></div></section>
+
+<section class="view" data-view="enter" style="display:none">
+<div class="card"><h2>Enter test results</h2><p class="desc">Type the raw counts and weights. Germination and purity are calculated for you.</p>
+<div class="row"><div><label for="l-batch">Batch</label><select id="l-batch"></select></div><div><label for="l-sample">Sealed sample code</label><input type="text" id="l-sample" placeholder="e.g. SS-2026-0417"></div></div>
+<div class="row"><div><label>Test date</label><div class="autodate">Set by the system when you send the results</div></div><div><label for="l-method">Method</label><select id="l-method"><option>ICAR Seed Testing Manual</option><option>ISTA Rules</option></select></div></div>
+<p class="hint" id="l-std">Select a batch to see its legal minimums.</p>
+<label>Germination — normal seedlings out of 100 seeds, in each of 4 replicates</label>
+<div class="row"><div><span style="display:block;font-size:11.5px;color:#6b7280;margin-bottom:3px">Replicate 1 (of 100)</span><input type="number" id="l-r1" min="0" max="100" placeholder="Rep 1"></div><div><span style="display:block;font-size:11.5px;color:#6b7280;margin-bottom:3px">Replicate 2 (of 100)</span><input type="number" id="l-r2" min="0" max="100" placeholder="Rep 2"></div><div><span style="display:block;font-size:11.5px;color:#6b7280;margin-bottom:3px">Replicate 3 (of 100)</span><input type="number" id="l-r3" min="0" max="100" placeholder="Rep 3"></div><div><span style="display:block;font-size:11.5px;color:#6b7280;margin-bottom:3px">Replicate 4 (of 100)</span><input type="number" id="l-r4" min="0" max="100" placeholder="Rep 4"></div></div>
+<label>Purity — weigh the working sample (grams)</label>
+<div class="row"><div><span style="display:block;font-size:11.5px;color:#6b7280;margin-bottom:3px">Pure seed (g)</span><input type="number" id="l-pure" min="0" step="0.01" placeholder="Pure seed"></div><div><span style="display:block;font-size:11.5px;color:#6b7280;margin-bottom:3px">Inert matter (g)</span><input type="number" id="l-inert" min="0" step="0.01" placeholder="Inert matter"></div><div><span style="display:block;font-size:11.5px;color:#6b7280;margin-bottom:3px">Other crop seed (g)</span><input type="number" id="l-other" min="0" step="0.01" placeholder="Other crop seed"></div><div><span style="display:block;font-size:11.5px;color:#6b7280;margin-bottom:3px">Weed seed (g)</span><input type="number" id="l-weed" min="0" step="0.01" placeholder="Weed seed"></div></div>
+<div class="row"><div><label for="l-moist">Moisture (%)</label><input type="number" id="l-moist" min="0" max="100" step="0.1"></div><div><label for="l-vigor">Vigor (supplementary, not a legal parameter)</label><select id="l-vigor"><option>Very High</option><option selected>High</option><option>Medium</option><option>Low</option></select></div><div><label for="l-weight">1000-seed weight (g)</label><input type="number" id="l-weight" min="0" step="0.1"></div></div>
+<div class="calc" id="l-calc">Germination — · Purity —</div>
+<label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="l-confirm" style="width:auto"> These readings come from the sealed sample named above.</label>
+<button class="btn btn-primary" id="l-submit">Send results to certifier</button><div id="l-result"></div></div></section>
+
+<section class="view" data-view="log" style="display:none">
+<div class="card"><h2>Results this lab has sent</h2><p class="desc">Read-only. Once sent, only the certification officer can act on a result.</p>
+<table id="g-table"><thead><tr><th>Batch</th><th>Crop</th><th>Germ</th><th>Purity</th><th>Moisture</th><th>Tested</th><th>Status</th></tr></thead><tbody></tbody></table>
+<div class="empty" id="g-empty">No results sent yet.</div></div></section>
+
+<section class="view" data-view="profile" style="display:none"><div class="card" id="l-profile"></div></section>
+<footer>SeedTrust Lab Desktop · demo with sample data</footer></main></div></div>
+<script>
+(function(){
+const API=location.origin+'/api',LABS=window.__LABS;let LAB=localStorage.getItem('st-lab');if(!LABS.some(l=>l.id===LAB))LAB=LABS[0].id;
+let state={batches:[]},CROPS={};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>d?new Date(d).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}):'—';
+const cropOf=b=>CROPS[b.crop]||{label:b.crop};
+function show(v){document.querySelectorAll('.sidebar button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));document.querySelectorAll('.view').forEach(s=>s.style.display=s.dataset.view===v?'':'none')}
+document.querySelectorAll('.sidebar button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+function setSync(ok){}
+async function refresh(){try{state=await (await fetch(API+'/state')).json();setSync(true);render()}catch(e){setSync(false)}}
+try{const ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws');ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.type==='state'){state=m.state;render()}};ws.onopen=()=>setSync(true);ws.onclose=()=>setSync(false)}catch(e){}
+setInterval(refresh,5000);
+fetch(API+'/crops').then(r=>r.json()).then(d=>{CROPS=d.crops||{};refresh()});
+const queue=()=>state.batches.filter(b=>b.status==='awaiting_lab'&&b.lab===LAB);
+const mine=()=>state.batches.filter(b=>b.lab===LAB&&b.status!=='awaiting_lab');
+function render(){
+ const q=queue(),m=mine();
+ $('s-wait').textContent=q.length;$('s-done').textContent=m.length;
+ $('s-low').textContent=m.filter(b=>b.germ<(cropOf(b).imscsFloor||0)).length;
+ const qb=document.querySelector('#q-table tbody');qb.innerHTML='';$('q-empty').style.display=q.length?'none':'';
+ q.forEach(b=>{const tr=document.createElement('tr');tr.innerHTML=`<td class="mono">${esc(b.id)}</td><td>${esc(cropOf(b).label)}<br><span class="hint">${esc(b.variety)}</span></td><td>${esc(b.manufacturer)}</td><td>${esc(b.qty)}</td><td>${fmt(b.mfgDate)}</td><td><button class="btn btn-primary" style="margin:0;padding:6px 12px" data-pick="${esc(b.id)}">Test this</button></td>`;qb.appendChild(tr)});
+ qb.querySelectorAll('[data-pick]').forEach(x=>x.addEventListener('click',()=>{$('l-batch').value=x.dataset.pick;onBatch();show('enter')}));
+ const sel=$('l-batch'),cur=sel.value;sel.innerHTML=q.length?q.map(b=>`<option value="${esc(b.id)}">${esc(b.id)} — ${esc(cropOf(b).label)}, ${esc(b.variety)}</option>`).join(''):'<option value="">No samples waiting</option>';
+ if(q.some(b=>b.id===cur))sel.value=cur;onBatch();
+ const gb=document.querySelector('#g-table tbody');gb.innerHTML='';$('g-empty').style.display=m.length?'none':'';
+ m.slice().reverse().forEach(b=>{const low=b.germ<(cropOf(b).imscsFloor||0);const tr=document.createElement('tr');tr.innerHTML=`<td class="mono">${esc(b.id)}</td><td>${esc(cropOf(b).label)}</td><td>${esc(b.germ)}%${low?' <span class="pill pill-rejected">below floor</span>':''}</td><td>${esc(b.purity)}%</td><td>${esc(b.moisture)}%</td><td>${fmt(b.testDate)}</td><td><span class="pill pill-${esc(b.status)}">${esc(b.status)}</span></td>`;gb.appendChild(tr)})}
+const num=id=>{const v=$(id).value;return v===''?NaN:parseFloat(v)};
+function calc(){
+ const reps=['l-r1','l-r2','l-r3','l-r4'].map(num),g=['l-pure','l-inert','l-other','l-weed'].map(num);
+ const germ=reps.every(v=>!isNaN(v))?Math.round(reps.reduce((a,b)=>a+b,0)/4*10)/10:NaN;
+ const tot=g.reduce((a,b)=>a+(isNaN(b)?0:b),0),purity=(!isNaN(g[0])&&tot>0)?Math.round(g[0]/tot*1000)/10:NaN;
+ const b=state.batches.find(x=>x.id===$('l-batch').value),c=b&&CROPS[b.crop];
+ let v='';
+ if(c&&!isNaN(germ)&&!isNaN(purity)){const ok=germ>=c.imscsFloor&&purity>=c.minPurity;v=ok?`<div class="notice" style="margin:10px 0 0;background:var(--leaf-bg);color:var(--leaf)"><b>Meets legal minimums</b>The certifier can approve this result.</div>`:`<div class="notice" style="margin:10px 0 0;background:var(--rust-bg);color:var(--rust)"><b>Below legal minimum</b>You can still send it. It is recorded as tested, but the certifier cannot approve it.</div>`}
+ $('l-calc').innerHTML=`Germination <b>${isNaN(germ)?'—':germ+'%'}</b> · Purity <b>${isNaN(purity)?'—':purity+'%'}</b>${v}`;
+ return{germ,purity}}
+function onBatch(){const b=state.batches.find(x=>x.id===$('l-batch').value),c=b&&CROPS[b.crop];$('l-std').textContent=c?`Legal minimums for ${c.label}: germination ${c.imscsFloor}% · purity ${c.minPurity}%.`:'Select a batch to see its legal minimums.';calc()}
+$('l-batch').addEventListener('change',onBatch);
+['l-r1','l-r2','l-r3','l-r4','l-pure','l-inert','l-other','l-weed'].forEach(i=>$(i).addEventListener('input',calc));
+$('l-submit').addEventListener('click',async()=>{
+ const out=$('l-result'),err=t=>out.innerHTML=`<div class="notice" style="margin-top:14px;background:var(--rust-bg);border-color:#edc9c3;color:var(--rust)"><b>Cannot send yet</b>${esc(t)}</div>`;
+ const {germ,purity}=calc(),moist=num('l-moist'),weight=num('l-weight');
+ if(!$('l-batch').value)return err('Pick a batch from the queue.');
+ if(!$('l-sample').value.trim())return err('Enter the sealed sample code.');
+ if(isNaN(germ))return err('Enter all four germination counts (0–100).');
+ if(isNaN(purity))return err('Enter the pure seed weight and the other weights.');
+ if(isNaN(moist)||moist<0||moist>100)return err('Enter moisture between 0 and 100.');
+ if(!$('l-confirm').checked)return err('Tick the box to confirm the readings.');
+ const r=await fetch(API+'/lab/result',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:$('l-batch').value,germ,purity,moisture:moist,vigor:$('l-vigor').value,weight:isNaN(weight)?0:weight,labId:LAB,sampleSize:400,method:$('l-method').value,sampleCode:$('l-sample').value.trim()})});
+ const d=await r.json();
+ if(!r.ok)return err(d.error||'Server refused the result');
+ out.innerHTML=`<div class="notice" style="margin-top:14px;background:var(--leaf-bg);border-color:#cfe0c8;color:var(--leaf)"><b>Results sent</b>${esc(d.id)} is now with the certification officer.</div>`;
+ ['l-sample','l-r1','l-r2','l-r3','l-r4','l-pure','l-inert','l-other','l-weed','l-moist','l-weight'].forEach(i=>$(i).value='');$('l-confirm').checked=false;calc()});
+function renderProfile(){const l=LABS.find(x=>x.id===LAB);$('l-profile').innerHTML=`<h2>${esc(l.name)}</h2><p class="desc">${l.type==='state'?'State government / public sector laboratory':'Commercial laboratory'}</p><table><tbody><tr><td>Location</td><td>${esc(l.loc)}</td></tr><tr><td>Accreditation</td><td>${esc(l.acc)}</td></tr><tr><td>Role</td><td>${esc(l.role)}</td></tr></tbody></table>`}
+const who=$('l-whoami'),grp={};LABS.forEach(l=>{(grp[l.group]=grp[l.group]||[]).push(l)});
+Object.entries(grp).forEach(([g,arr])=>{const og=document.createElement('optgroup');og.label=g;arr.forEach(l=>{const o=document.createElement('option');o.value=l.id;o.textContent=l.name;og.appendChild(o)});who.appendChild(og)});
+who.value=LAB;who.addEventListener('change',()=>{LAB=who.value;localStorage.setItem('st-lab',LAB);$('l-result').innerHTML='';render();renderProfile()});
+renderProfile();render();
+})();
+</script>
+</body>
+</html>
